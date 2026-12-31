@@ -15,15 +15,15 @@ const locales = {
         /* ─── Hero ─── */
         greeting: 'Halo, saya',
         student: 'Mahasiswa Teknik Informatika',
-        intro: 'Saya suka membuat program yang mempermudah pekerjaan sehari-hari, dari memesan lapangan futsal sampai menghitung tomat lewat kamera.',
+        intro: 'Fokus saya di artificial intelligence (AI), machine learning, dan pengembangan web.',
         viewProjects: 'Lihat proyek',
         photoAlt: 'Foto Muhammad Yunus Firdaus',
 
         /* ─── About ─── */
         aboutTitle: 'Tentang saya',
         about: [
-            'Saya mengenal komputer dari bagian dalamnya: memasang jaringan saat magang di SMK, lalu memperbaiki laptop dan HP. Dari situ saya penasaran dengan programnya, dan akhirnya kuliah di Teknik Informatika.',
-            'Sekarang yang paling saya sukai adalah AI, terutama saat hasilnya bisa langsung dipakai orang.',
+            'Saya berpengalaman melatih model deteksi objek dengan YOLOv8, mengevaluasi sistem multi-agent AI, serta membuat aplikasi web dengan Django dan Laravel.',
+            'Saya ingin mengembangkan solusi teknologi yang membuat pekerjaan lebih cepat dan efisien.',
         ],
         universityLabel: 'Kampus',
         university: 'Universitas Adhirajasa Reswara Sanjaya',
@@ -85,15 +85,15 @@ const locales = {
         /* ─── Hero ─── */
         greeting: "Hi, I'm",
         student: 'Informatics Engineering student',
-        intro: 'I like making programs that take the hassle out of everyday work, from booking a futsal court to counting tomatoes with a camera.',
+        intro: 'I focus on artificial intelligence (AI), machine learning, and web development.',
         viewProjects: 'View projects',
         photoAlt: 'Photo of Muhammad Yunus Firdaus',
 
         /* ─── About ─── */
         aboutTitle: 'About me',
         about: [
-            'I got to know computers from the inside: setting up networks during a vocational school internship, then repairing laptops and phones. That made me curious about the software, and led me to study Informatics Engineering.',
-            'What I enjoy most now is AI, especially when people can use the result right away.',
+            'I have experience training object detection models with YOLOv8, evaluating multi-agent AI systems, and building web applications with Django and Laravel.',
+            'I want to develop technology that makes work faster and more efficient.',
         ],
         universityLabel: 'University',
         university: 'Adhirajasa Reswara Sanjaya University',

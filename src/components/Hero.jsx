@@ -46,7 +46,7 @@ export default function Hero() {
             </div>
 
             <div
-                className="[perspective:900px] max-[760px]:max-w-[300px]"
+                className="w-full max-w-[280px] [perspective:900px] max-[760px]:max-w-[220px] min-[761px]:justify-self-end"
                 onPointerMove={tilt}
                 onPointerLeave={straighten}
             >
