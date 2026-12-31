@@ -86,6 +86,7 @@ const getShoeResult = (lang) => {
   return locales[lang].shoeTest.summary(correct, total, Math.round((correct / total) * 100));
 };
 
+// Each gallery starts with the image shown on the card
 export const projects = [
   {
     id: {
@@ -104,14 +105,14 @@ export const projects = [
     },
     year: '2025',
     technologies: ['Python', 'TensorFlow', 'MobileNet', 'CNN'],
-    image: { src: `${BASE_URL}/Images/klasifikasi-sepatu/1.webp`, width: 1318, height: 524 },
+    thumb: `${BASE_URL}/thumbs/projects/Model_accuracy_2.2.webp`,
     gallery: [
       {
         images: [
+          `${BASE_URL}/Images/klasifikasi-sepatu/Model_accuracy_2.2.webp`,
           `${BASE_URL}/Images/klasifikasi-sepatu/1.webp`,
           `${BASE_URL}/Images/klasifikasi-sepatu/2.webp`,
           `${BASE_URL}/Images/klasifikasi-sepatu/Model_loss_2.1.webp`,
-          `${BASE_URL}/Images/klasifikasi-sepatu/Model_accuracy_2.2.webp`,
           `${BASE_URL}/Images/klasifikasi-sepatu/3.webp`,
           `${BASE_URL}/Images/klasifikasi-sepatu/4.webp`,
           `${BASE_URL}/Images/klasifikasi-sepatu/Confusion_matrix_4.1.webp`,
@@ -160,17 +161,17 @@ export const projects = [
     },
     year: '2024',
     technologies: ['Laravel', 'MySQL', 'Bootstrap'],
-    image: { src: `${BASE_URL}/Images/futsal/admin/Kelola_Lapangan_Admin.webp`, width: 1366, height: 768 },
+    thumb: `${BASE_URL}/thumbs/projects/Kelola_Lapangan_Admin.webp`,
     gallery: [
       {
         label: 'Admin',
         images: [
+          `${BASE_URL}/Images/futsal/admin/Kelola_Lapangan_Admin.webp`,
           `${BASE_URL}/Images/futsal/admin/Login.webp`,
           `${BASE_URL}/Images/futsal/admin/Dashboard_Admin.webp`,
           `${BASE_URL}/Images/futsal/admin/Jadwal_Booking_Admin.webp`,
           `${BASE_URL}/Images/futsal/admin/Kelola_Booking_Admin.webp`,
           `${BASE_URL}/Images/futsal/admin/Tambah_Booking_Admin.webp`,
-          `${BASE_URL}/Images/futsal/admin/Kelola_Lapangan_Admin.webp`,
           `${BASE_URL}/Images/futsal/admin/Tambah_Lapangan_Admin.webp`,
           `${BASE_URL}/Images/futsal/admin/Kelola_Pengguna_Admin.webp`,
           `${BASE_URL}/Images/futsal/admin/Tambah_Pengguna_Admin.webp`,
@@ -208,12 +209,12 @@ export const projects = [
     },
     year: '2025',
     technologies: ['Python', 'Django', 'SQLite', 'HTML', 'CSS', 'JavaScript'],
-    image: { src: `${BASE_URL}/Images/manajemen-tugas/Dashboard_1.webp`, width: 1366, height: 768 },
+    thumb: `${BASE_URL}/thumbs/projects/Dashboard_1.webp`,
     gallery: [
       {
         images: [
-          `${BASE_URL}/Images/manajemen-tugas/Login.webp`,
           `${BASE_URL}/Images/manajemen-tugas/Dashboard_1.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Login.webp`,
           `${BASE_URL}/Images/manajemen-tugas/Dashboard_2.webp`,
           `${BASE_URL}/Images/manajemen-tugas/Daftar_Tugas.webp`,
           `${BASE_URL}/Images/manajemen-tugas/Detail_Tugas.webp`,

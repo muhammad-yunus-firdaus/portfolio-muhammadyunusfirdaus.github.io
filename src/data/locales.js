@@ -62,6 +62,7 @@ const locales = {
 
         /* ─── Certificates ─── */
         certificatesTitle: 'Sertifikat',
+        openCertificate: (title) => `Lihat gambar sertifikat ${title}`,
         verifyCertificate: 'Verifikasi',
         showAllCertificates: (count) => `Tampilkan semua (${count})`,
 
@@ -70,10 +71,9 @@ const locales = {
         projectLabels: {
             problem: 'Masalah',
             work: 'Yang saya kerjakan',
-            result: 'Hasil',
             technologies: 'Teknologi',
         },
-        viewImages: (count) => `Lihat ${count} gambar`,
+        viewImages: (count, title) => `Lihat ${count} gambar ${title}`,
         projectCode: 'Kode di GitHub',
         projectDemo: 'Coba demo',
         viewMore: 'Lihat Lainnya di GitHub',
@@ -165,6 +165,7 @@ const locales = {
 
         /* ─── Certificates ─── */
         certificatesTitle: 'Certificates',
+        openCertificate: (title) => `View certificate image: ${title}`,
         verifyCertificate: 'Verify',
         showAllCertificates: (count) => `Show all (${count})`,
 
@@ -173,10 +174,9 @@ const locales = {
         projectLabels: {
             problem: 'Problem',
             work: 'What I did',
-            result: 'Result',
             technologies: 'Technologies',
         },
-        viewImages: (count) => `View ${count} images`,
+        viewImages: (count, title) => `View ${count} images of ${title}`,
         projectCode: 'Code on GitHub',
         projectDemo: 'Try the demo',
         viewMore: 'View More on GitHub',

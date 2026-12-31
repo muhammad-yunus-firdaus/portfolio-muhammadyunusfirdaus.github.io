@@ -4,7 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import locales from '../data/locales';
 import Gallery from './Gallery';
 
-const FIRST_COUNT = 6;
+const FIRST_COUNT = 8;
 
 export default function Certificates() {
     const [showAll, setShowAll] = useState(false);
@@ -19,39 +19,46 @@ export default function Certificates() {
             <div className="mx-auto max-w-6xl">
                 <h2 className="mb-8 text-3xl font-bold md:text-4xl">{t.certificatesTitle}</h2>
 
-                <ul className="border-b border-tinta/20">
+                <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 [@media(max-width:359.98px)]:grid-cols-1">
                     {visible.map((cert, i) => (
-                        <li
-                            key={cert.image}
-                            className="border-t border-tinta/20 py-3 md:grid md:grid-cols-[minmax(0,1fr)_18rem_6rem] md:items-center md:gap-x-6"
-                        >
+                        <li key={cert.image} className="flex flex-col rounded border border-tinta/20 hover:border-tinta/60">
                             <button
                                 type="button"
-                                // Mounted only after "show all" is pressed, so focus moves to the first new row
+                                // Mounted only after "show all" is pressed, so focus moves to the first new card
                                 autoFocus={i === FIRST_COUNT}
                                 onClick={(e) => {
                                     // Safari does not focus a clicked button, and the dialog returns focus to it
                                     e.currentTarget.focus();
                                     setOpened(cert);
                                 }}
-                                className="min-h-[2.75rem] text-left text-lg font-semibold leading-snug underline decoration-1 underline-offset-4 hover:decoration-[3px] active:text-tinta/80"
+                                className="block w-full rounded-t-[3px]"
                             >
-                                {cert.title}
+                                <img
+                                    src={`${process.env.PUBLIC_URL}/thumbs/certificates/${cert.image}`}
+                                    width="480"
+                                    height="340"
+                                    alt={t.openCertificate(cert.title)}
+                                    loading="lazy"
+                                    className="aspect-[480/340] h-auto w-full rounded-t-[3px] object-contain"
+                                />
                             </button>
-                            <p className="text-tinta/80">
-                                {cert.issuer}, {cert.year}
-                            </p>
-                            {cert.link && (
-                                <a
-                                    href={cert.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center underline decoration-1 underline-offset-4 hover:decoration-[3px] active:text-tinta/80 md:justify-end md:justify-self-end"
-                                >
-                                    {t.verifyCertificate}
-                                    <span className="sr-only"> {cert.title}</span>
-                                </a>
-                            )}
+
+                            <div className="flex flex-1 flex-col border-t border-tinta/20 p-3 md:p-4">
+                                <h3 className="break-words font-semibold leading-snug">{cert.title}</h3>
+                                <p className="mt-2 text-tinta/80">{cert.issuer}</p>
+                                <p className="text-tinta/80">{cert.year}</p>
+                                {cert.link && (
+                                    <a
+                                        href={cert.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="mt-auto inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center self-start underline decoration-1 underline-offset-4 hover:decoration-[3px] active:text-tinta/80"
+                                    >
+                                        {t.verifyCertificate}
+                                        <span className="sr-only"> {cert.title}</span>
+                                    </a>
+                                )}
+                            </div>
                         </li>
                     ))}
                 </ul>

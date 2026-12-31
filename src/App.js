@@ -31,16 +31,16 @@ export default function App() {
 
           <Skills />
 
-          {/* Certificates — ~1000px tall on mobile */}
+          {/* Certificates — ~1500px tall on mobile */}
           <LazySection id="certificates">
-            <Suspense fallback={<SectionSkeleton minHeight="1000px" />}>
+            <Suspense fallback={<SectionSkeleton minHeight="1500px" />}>
               <Certificates />
             </Suspense>
           </LazySection>
 
-          {/* Projects — ~3000px tall on mobile */}
+          {/* Projects — ~2000px tall on mobile */}
           <LazySection id="projects">
-            <Suspense fallback={<SectionSkeleton minHeight="3000px" />}>
+            <Suspense fallback={<SectionSkeleton minHeight="2000px" />}>
               <Projects />
             </Suspense>
           </LazySection>

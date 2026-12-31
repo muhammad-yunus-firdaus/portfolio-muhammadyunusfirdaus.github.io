@@ -17,14 +17,19 @@ test('shoe test matrix adds up to 114 images with 106 correct', () => {
 // Git is the reference because Windows ignores letter case and the Linux server does not
 test('every project and certificate image exists in Git with the same letter case', () => {
   const tracked = new Set(
-    execFileSync('git', ['ls-files', '-z', '--', 'public'], { encoding: 'utf8' }).split('\0')
+    execFileSync(
+      'git',
+      // Includes new files that are not committed yet
+      ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', 'public'],
+      { encoding: 'utf8' }
+    ).split('\0')
   );
   const images = [
-    ...projects.flatMap(({ image, gallery }) => [
-      ...(image ? [image.src] : []),
+    ...projects.flatMap(({ thumb, gallery }) => [
+      ...(thumb ? [thumb] : []),
       ...gallery.flatMap((set) => set.images),
     ]),
-    ...certificates.map(({ image }) => `/certificates/${image}`),
+    ...certificates.flatMap(({ image }) => [`/certificates/${image}`, `/thumbs/certificates/${image}`]),
   ].map((path) => `public${path}`);
 
   expect(images.length).toBeGreaterThan(certificates.length);

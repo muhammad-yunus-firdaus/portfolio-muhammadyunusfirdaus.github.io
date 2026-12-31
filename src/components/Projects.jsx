@@ -7,22 +7,15 @@ import Gallery from './Gallery';
 const textLink =
     'inline-flex min-h-[2.75rem] items-center underline decoration-1 underline-offset-4 hover:decoration-[3px] active:text-tinta/80';
 
-function Project({ project, onOpenGallery }) {
+function ProjectCard({ project, onOpenGallery }) {
     const { lang } = useLanguage();
     const t = locales[lang];
     const text = project[lang];
     const imageCount = project.gallery.reduce((sum, set) => sum + set.images.length, 0);
 
     return (
-        <article className="grid gap-x-12 gap-y-5 border-t border-tinta/20 py-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:grid-rows-[auto_1fr] xl:grid-cols-[minmax(0,1fr)_32rem]">
-            <div>
-                <h3 className="text-2xl font-bold leading-snug">{text.title}</h3>
-                <p className="mt-1 text-tinta/80">
-                    {project.year}, {text.type}
-                </p>
-            </div>
-
-            {project.image && (
+        <article className="rounded border border-tinta/20 hover:border-tinta/60">
+            {project.thumb && (
                 <button
                     type="button"
                     onClick={(e) => {
@@ -30,34 +23,31 @@ function Project({ project, onOpenGallery }) {
                         e.currentTarget.focus();
                         onOpenGallery();
                     }}
-                    className="group block w-full text-left lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start"
+                    className="block w-full rounded-t-[3px]"
                 >
                     <img
-                        src={project.image.src}
-                        width={project.image.width}
-                        height={project.image.height}
-                        alt={text.title}
+                        src={project.thumb}
+                        width="720"
+                        height="405"
+                        alt={t.viewImages(imageCount, text.title)}
                         loading="lazy"
-                        className="h-auto w-full rounded border border-tinta/20"
+                        className="aspect-video h-auto w-full rounded-t-[3px] bg-tinta object-contain"
                     />
-                    <span className={`${textLink} group-hover:decoration-[3px]`}>{t.viewImages(imageCount)}</span>
                 </button>
             )}
 
-            <div className="max-w-[38rem] lg:col-start-1">
-                <dl className="space-y-4 text-lg leading-7">
-                    {['problem', 'work', 'result'].map((key) => (
-                        <div key={key}>
-                            <dt className="text-base font-bold">{t.projectLabels[key]}</dt>
-                            <dd>{text[key]}</dd>
-                        </div>
-                    ))}
-                </dl>
-                <p className="mt-4 text-tinta/80">
+            <div className="p-4 md:p-5">
+                <h3 className="text-xl font-bold leading-snug">{text.title}</h3>
+                <p className="mt-1 text-tinta/80">
+                    {project.year}, {text.type}
+                </p>
+                <p className="mt-3">{text.result}</p>
+                <p className="mt-3 text-tinta/80">
                     {t.projectLabels.technologies}: {project.technologies.join(', ')}
                 </p>
+
                 {(project.githubLink || project.demoLink) && (
-                    <p className="mt-2 flex flex-wrap gap-x-6">
+                    <p className="mt-1 flex flex-wrap gap-x-6">
                         {project.githubLink && (
                             <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className={textLink}>
                                 {t.projectCode}
@@ -72,6 +62,21 @@ function Project({ project, onOpenGallery }) {
                         )}
                     </p>
                 )}
+
+                <details className="mt-1">
+                    <summary className="cursor-pointer py-2.5 font-semibold hover:underline hover:underline-offset-4">
+                        Detail
+                        <span className="sr-only">: {text.title}</span>
+                    </summary>
+                    <dl className="space-y-3 py-1">
+                        {['problem', 'work'].map((key) => (
+                            <div key={key}>
+                                <dt className="font-bold">{t.projectLabels[key]}</dt>
+                                <dd>{text[key]}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                </details>
             </div>
         </article>
     );
@@ -87,11 +92,14 @@ export default function Projects() {
             <div className="mx-auto max-w-6xl">
                 <h2 className="mb-8 text-3xl font-bold md:text-4xl">{t.projectsTitle}</h2>
 
-                {projects.map((project) => (
-                    <Project key={project.id.title} project={project} onOpenGallery={() => setOpened(project)} />
-                ))}
+                {/* items-start: opening one card's details does not stretch the card beside it */}
+                <div className="grid items-start gap-4 md:grid-cols-2 md:gap-6">
+                    {projects.map((project) => (
+                        <ProjectCard key={project.id.title} project={project} onOpenGallery={() => setOpened(project)} />
+                    ))}
+                </div>
 
-                <p className="border-t border-tinta/20 pt-6">
+                <p className="mt-6">
                     <a href={socialLinks.github} target="_blank" rel="noopener noreferrer" className={textLink}>
                         {t.viewMore}
                     </a>
