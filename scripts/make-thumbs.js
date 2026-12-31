@@ -10,13 +10,14 @@ const path = require('path');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 const GROUPS = [
+  { out: 'profile', width: 480, maxKB: 25, files: ['profile.webp'] },
   {
     out: 'projects',
     width: 720,
     maxKB: 35,
     files: [
       'Images/klasifikasi-sepatu/Model_accuracy_2.2.webp',
-      'Images/futsal/admin/Kelola_Lapangan_Admin.webp',
+      'Images/futsal/user/Lapangan_User.webp',
       'Images/manajemen-tugas/Dashboard_1.webp',
     ],
   },

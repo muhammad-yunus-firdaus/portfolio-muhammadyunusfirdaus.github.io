@@ -2,21 +2,21 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import locales from '../data/locales';
 
-const button =
-    'min-h-[2.75rem] shrink-0 rounded border border-tinta px-4 font-semibold hover:bg-salah active:bg-tinta active:text-black';
-
 /**
  * Image gallery in a native dialog. The browser traps focus, closes on Escape,
  * and returns focus to the element that was focused before showModal().
- * `sets` is a list of { label, images }. The set buttons appear when there is more than one.
+ * `sets` is a list of { label, images }, and an image is { src, id, en } with its alt text
+ * in both languages. The set buttons appear when there is more than one set.
  */
-export default function Gallery({ title, sets, onClose }) {
+export default function Gallery({ title, note, sets, onClose }) {
     const dialogRef = useRef(null);
     const [activeSet, setActiveSet] = useState(0);
     const [index, setIndex] = useState(0);
     const { lang } = useLanguage();
-    const t = locales[lang].gallery;
-    const { label, images } = sets[activeSet];
+    const t = locales[lang];
+    const { images } = sets[activeSet];
+    const image = images[index];
+    const hasMany = images.length > 1;
 
     useEffect(() => {
         const dialog = dialogRef.current;
@@ -31,32 +31,19 @@ export default function Gallery({ title, sets, onClose }) {
         if (e.key === 'ArrowRight') move(1);
     };
 
-    const name = label ? `${title}, ${label}` : title;
-
     return (
         <dialog
             ref={dialogRef}
-            aria-labelledby="gallery-title"
+            aria-label={title}
             className="gallery"
             onClose={onClose}
             onKeyDown={handleKeyDown}
-            onClick={(e) => {
-                // Everything except the image, the title, and the buttons counts as outside
-                if (!e.target.closest('img, h2, p, button')) close();
-            }}
+            // The content covers the whole dialog, so only a click on the backdrop targets the dialog itself
+            onClick={(e) => e.target === dialogRef.current && close()}
         >
-            <div className="flex shrink-0 items-start justify-between gap-4">
-                <h2 id="gallery-title" className="min-w-0 self-center break-words text-lg font-semibold leading-snug">
-                    {title}
-                </h2>
-                <button type="button" onClick={close} className={button}>
-                    {t.close}
-                </button>
-            </div>
-
-            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain p-1 -mx-1">
+            <div className="p-4">
                 {sets.length > 1 && (
-                    <div className="flex shrink-0 flex-wrap gap-2">
+                    <div className="mb-3.5 flex flex-wrap gap-2">
                         {sets.map((set, i) => (
                             <button
                                 key={set.label}
@@ -66,7 +53,7 @@ export default function Gallery({ title, sets, onClose }) {
                                     setActiveSet(i);
                                     setIndex(0);
                                 }}
-                                className={`${button} aria-pressed:bg-tinta aria-pressed:text-black`}
+                                className="btn min-h-[2.75rem] px-4 aria-pressed:border-tinta aria-pressed:bg-tinta aria-pressed:text-latar"
                             >
                                 {set.label}
                             </button>
@@ -74,30 +61,32 @@ export default function Gallery({ title, sets, onClose }) {
                     </div>
                 )}
 
-                <div className="relative min-h-[10rem] flex-1">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                        <img
-                            key={images[index]}
-                            src={images[index]}
-                            alt={images.length > 1 ? t.imageAlt(name, index + 1) : name}
-                            className="max-h-full max-w-full"
-                        />
-                    </div>
+                <img src={image.src} alt={image[lang]} className="gallery-image" />
+
+                <div className="mt-3.5">
+                    <p aria-live="polite">
+                        {image[lang]}
+                        {hasMany && `, ${t.position(index + 1, images.length)}`}
+                    </p>
+                    {note && <p className="text-base text-redup">{note}</p>}
                 </div>
 
-                {images.length > 1 && (
-                    <div className="flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-2">
-                        <button type="button" onClick={() => move(-1)} className={button}>
-                            {t.previous}
-                        </button>
-                        <p aria-live="polite" className="tabular-nums">
-                            {t.position(index + 1, images.length)}
-                        </p>
-                        <button type="button" onClick={() => move(1)} className={button}>
-                            {t.next}
-                        </button>
-                    </div>
-                )}
+                {/* Stays visible when a short screen makes the dialog scroll */}
+                <div className="sticky bottom-0 mt-1 flex flex-wrap justify-end gap-2.5 bg-kartu py-2">
+                    {hasMany && (
+                        <>
+                            <button type="button" onClick={() => move(-1)} className="btn">
+                                {t.previous}
+                            </button>
+                            <button type="button" onClick={() => move(1)} className="btn">
+                                {t.next}
+                            </button>
+                        </>
+                    )}
+                    <button type="button" onClick={close} className="btn btn-primary">
+                        {t.close}
+                    </button>
+                </div>
             </div>
         </dialog>
     );

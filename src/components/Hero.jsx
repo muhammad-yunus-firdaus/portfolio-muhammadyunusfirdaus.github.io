@@ -1,47 +1,64 @@
-import React from 'react';
-import { personalInfo } from '../data/portfolioData';
+import React, { useRef } from 'react';
+import { githubUrl, profilePhoto } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import locales from '../data/locales';
-import ConfusionMatrix from './ConfusionMatrix';
+import allowsMouseMotion from '../mouseMotion';
 
-const textLink =
-    'inline-flex min-h-[2.75rem] items-center underline decoration-1 underline-offset-4 hover:decoration-[3px] active:text-tinta/80';
+const MAX_TILT = 14; // degrees, from edge to edge
 
 export default function Hero() {
+    const photoRef = useRef(null);
     const { lang } = useLanguage();
     const t = locales[lang];
 
+    const tilt = (e) => {
+        if (e.pointerType !== 'mouse' || !allowsMouseMotion()) return;
+        const box = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width - 0.5;
+        const y = (e.clientY - box.top) / box.height - 0.5;
+        photoRef.current.style.transform = `rotateX(${y * -MAX_TILT}deg) rotateY(${x * MAX_TILT}deg)`;
+    };
+
+    const straighten = () => {
+        photoRef.current.style.transform = '';
+    };
+
     return (
-        <section id="home" className="bg-latar px-4 pt-[calc(4rem+var(--safe-top))] text-tinta">
-            <div className="mx-auto grid max-w-6xl gap-10 py-8 md:grid-cols-[minmax(0,1fr)_21rem] md:items-center md:py-16 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:py-20 xl:grid-cols-[minmax(0,1fr)_34rem] short:items-start short:py-6">
-                <div>
-                    <h1 className="text-4xl font-extrabold leading-[1.1] md:text-[2.5rem] lg:text-5xl xl:text-6xl xl:leading-[1.05]">
-                        {'Muhammad Yunus\u00a0Firdaus'}
-                    </h1>
-                    <p className="mt-5 max-w-[34rem] text-lg leading-7 lg:mt-6 lg:text-xl lg:leading-8">
-                        {t.heroIntro}
-                    </p>
-                    <p className="mt-3 text-lg leading-7 lg:text-xl lg:leading-8">{t.heroLookingFor}</p>
-
-                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-base lg:mt-8 lg:text-lg">
-                        <a
-                            href="#projects"
-                            className="inline-flex min-h-[3rem] items-center rounded bg-tinta px-5 font-semibold text-black hover:bg-tinta/80 active:underline"
-                        >
-                            {t.heroViewProjects}
-                        </a>
-                        {personalInfo.cvUrl && (
-                            <a href={personalInfo.cvUrl} download className={textLink}>
-                                {t.heroDownloadCv}
-                            </a>
-                        )}
-                        <a href={`mailto:${personalInfo.email}`} className={textLink}>
-                            {t.heroSendEmail}
-                        </a>
-                    </div>
+        <section
+            id="home"
+            className="wrap grid items-center gap-[clamp(1.75rem,6vw,5.625rem)] py-[clamp(2rem,5vw,4rem)] min-[761px]:grid-cols-[minmax(0,7fr)_minmax(0,4fr)]"
+        >
+            <div>
+                <h1 className="text-[clamp(2.375rem,5.8vw,4.375rem)] font-extrabold leading-[1.04] tracking-[-0.015em]">
+                    <span className="mb-[0.3em] block text-[0.5em] font-semibold tracking-normal">{t.greeting}</span>{' '}
+                    {'Muhammad Yunus\u00a0Firdaus'}
+                </h1>
+                <p className="mt-3.5 text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-normal text-redup">{t.student}</p>
+                <p className="mt-5 max-w-[32em] text-[clamp(1.125rem,1.8vw,1.3125rem)] leading-normal">{t.intro}</p>
+                <div className="mt-7 flex flex-wrap gap-3">
+                    <a className="btn btn-primary" href="#projects">
+                        {t.viewProjects}
+                    </a>
+                    <a className="btn" href={githubUrl}>
+                        GitHub
+                    </a>
                 </div>
+            </div>
 
-                <ConfusionMatrix />
+            <div
+                className="[perspective:900px] max-[760px]:max-w-[300px]"
+                onPointerMove={tilt}
+                onPointerLeave={straighten}
+            >
+                <img
+                    ref={photoRef}
+                    src={profilePhoto}
+                    width="480"
+                    height="640"
+                    alt={t.photoAlt}
+                    fetchPriority="high"
+                    className="h-auto w-full rounded-[14px] transition-transform duration-200 ease-out"
+                />
             </div>
         </section>
     );

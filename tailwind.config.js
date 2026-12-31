@@ -5,21 +5,15 @@ module.exports = {
   future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
-      screens: {
-        // Phones in landscape
-        short: { raw: '(max-height: 500px)' },
-      },
       fontFamily: {
         sans: ['"Atkinson Hyperlegible Next"', 'Verdana', 'sans-serif'],
       },
       colors: {
         latar: '#000000',
         tinta: '#ffffff',
-        fokus: '#ffffff',
-        // Matrix cells: correct, wrong, zero
-        benar: '#ffffff',
-        salah: '#3a3a3a',
-        nol: { DEFAULT: '#121212', teks: '#9a9a9a' },
+        redup: '#b8b8b8',
+        kartu: '#0e0e0e',
+        garis: { DEFAULT: '#2c2c2c', gelap: '#222222', sedang: '#555555', terang: '#8a8a8a' },
       },
     },
   },
