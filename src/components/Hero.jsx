@@ -1,99 +1,47 @@
-import React, { useRef, useCallback } from 'react';
+import React from 'react';
 import { personalInfo } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import locales from '../data/locales';
+import ConfusionMatrix from './ConfusionMatrix';
+
+const textLink =
+    'inline-flex min-h-[2.75rem] items-center underline decoration-1 underline-offset-4 hover:decoration-[3px] active:text-tinta/80';
 
 export default function Hero() {
-    const cardRef = useRef(null);
     const { lang } = useLanguage();
     const t = locales[lang];
 
-    /* ─── 3D Tilt on mouse move ─── */
-    const handleMouseMove = useCallback((e) => {
-        const card = cardRef.current;
-        if (!card) return;
-
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
-
-        const rotateX = ((y - centerY) / centerY) * -10;
-        const rotateY = ((x - centerX) / centerX) * 10;
-
-        card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-    }, []);
-
-    const handleMouseLeave = useCallback(() => {
-        const card = cardRef.current;
-        if (card) {
-            card.style.transform = 'perspective(800px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        }
-    }, []);
-
     return (
-        <section id="home" className="min-h-screen flex items-center justify-center px-4 pt-20 relative overflow-hidden">
-            {/* Background ambient glow */}
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-slate-400/5 rounded-full blur-[120px] pointer-events-none" />
-
-            <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row items-center gap-12 relative z-10">
-                {/* Text Area */}
-                <div className="flex-1 text-center md:text-left space-y-6">
-                    <div className="space-y-3">
-                        <p className="text-slate-300 font-medium tracking-wider uppercase text-sm" data-aos="fade-right" data-aos-delay="0">
-                            {t.heroWelcome}
-                        </p>
-                        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight" data-aos="fade-right" data-aos-delay="100">
-                            <span className="text-white">{t.heroGreeting}</span>
-                            <br />
-                            <span className="bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
-                                Muhammad Yunus Firdaus
-                            </span>
-                        </h1>
-                        <p className="text-xl text-slate-300 font-medium" data-aos="fade-right" data-aos-delay="200">
-                            {lang === 'id' ? personalInfo.roleId : personalInfo.roleEn}
-                        </p>
-                    </div>
-
-                    <p className="text-slate-400 max-w-lg leading-relaxed text-base" data-aos="fade-right" data-aos-delay="300">
-                        {t.bioShort}
+        <section id="home" className="bg-latar px-4 pt-16 text-tinta">
+            <div className="mx-auto grid max-w-6xl gap-10 py-8 md:grid-cols-[minmax(0,1fr)_21rem] md:items-center md:py-16 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:py-20 xl:grid-cols-[minmax(0,1fr)_34rem]">
+                <div>
+                    <h1 className="text-4xl font-extrabold leading-[1.1] md:text-[2.5rem] lg:text-5xl xl:text-6xl xl:leading-[1.05]">
+                        Muhammad Yunus Firdaus
+                    </h1>
+                    <p className="mt-5 max-w-[34rem] text-lg leading-7 lg:mt-6 lg:text-xl lg:leading-8">
+                        {t.heroIntro}
                     </p>
-                </div>
+                    <p className="mt-3 text-lg leading-7 lg:text-xl lg:leading-8">{t.heroLookingFor}</p>
 
-                {/* Profile Image — 3D Tilt, gradient bg behind */}
-                <div className="flex-1 flex justify-center" data-aos="fade-left" data-aos-delay="100">
-                    <div className="relative">
-                        {/* Animated gradient background */}
-                        <div className="absolute -inset-8 rounded-3xl overflow-hidden pointer-events-none">
-                            <div className="absolute inset-0 animate-spin-slow">
-                                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/10 via-transparent to-slate-400/10 rounded-full blur-2xl" />
-                            </div>
-                            <div className="absolute inset-0 animate-spin-reverse">
-                                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-tr from-slate-400/10 via-transparent to-white/5 rounded-full blur-2xl" />
-                            </div>
-                        </div>
-
-                        {/* Tilt container */}
-                        <div
-                            onMouseMove={handleMouseMove}
-                            onMouseLeave={handleMouseLeave}
-                            style={{ transformStyle: 'preserve-3d' }}
+                    <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-base lg:mt-8 lg:text-lg">
+                        <a
+                            href="#projects"
+                            className="inline-flex min-h-[3rem] items-center rounded bg-tinta px-5 font-semibold text-black hover:bg-tinta/80 active:underline"
                         >
-                            <img
-                                ref={cardRef}
-                                src={`${process.env.PUBLIC_URL}/profile.webp`}
-                                alt="Muhammad Yunus Firdaus"
-                                width="288"
-                                height="384"
-                                decoding="async"
-                                fetchPriority="high"
-                                className="relative w-56 h-72 sm:w-64 sm:h-80 md:w-72 md:h-96 rounded-2xl object-cover shadow-xl transition-transform duration-200 ease-out will-change-transform"
-                            />
-                        </div>
+                            {t.heroViewProjects}
+                        </a>
+                        {personalInfo.cvUrl && (
+                            <a href={personalInfo.cvUrl} download className={textLink}>
+                                {t.heroDownloadCv}
+                            </a>
+                        )}
+                        <a href={`mailto:${personalInfo.email}`} className={textLink}>
+                            {t.heroSendEmail}
+                        </a>
                     </div>
                 </div>
+
+                <ConfusionMatrix />
             </div>
         </section>
     );

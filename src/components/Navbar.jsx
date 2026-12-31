@@ -1,135 +1,104 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { HiMenuAlt3, HiX } from 'react-icons/hi';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import locales from '../data/locales';
 
-const navItems = ['home', 'about', 'experience', 'skills', 'certificates', 'projects', 'contact'];
+const sections = ['about', 'experience', 'skills', 'certificates', 'projects', 'contact'];
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('home');
+    const [activeSection, setActiveSection] = useState(null);
+    const menuButtonRef = useRef(null);
     const { lang, toggleLang } = useLanguage();
     const t = locales[lang];
 
-    /* ─── Scroll spy: track which section is in view (throttled) ─── */
+    /* ─── Scroll spy: the last section whose top passed 35% of the viewport ─── */
     useEffect(() => {
         let throttleTimeout = null;
+        const updateActive = () => {
+            throttleTimeout = null;
+            const trigger = window.innerHeight * 0.35;
+            const passed = sections.filter((id) => {
+                const el = document.getElementById(id);
+                return el && el.getBoundingClientRect().top <= trigger;
+            });
+            // On tall screens the last section can never reach the trigger line
+            const atPageEnd =
+                window.scrollY > 0 &&
+                window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+            setActiveSection(atPageEnd ? sections[sections.length - 1] : passed[passed.length - 1] ?? null);
+        };
         const handleScroll = () => {
-            if (throttleTimeout) return;
-            throttleTimeout = setTimeout(() => {
-                throttleTimeout = null;
-                const trigger = window.innerHeight * 0.35; // 35% from top of viewport
-
-                let current = 'home';
-                for (let i = 0; i < navItems.length; i++) {
-                    const el = document.getElementById(navItems[i]);
-                    if (!el) continue;
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top <= trigger) {
-                        current = navItems[i];
-                    }
-                }
-                setActiveSection(current);
-            }, 100);
+            if (!throttleTimeout) throttleTimeout = setTimeout(updateActive, 100);
         };
         window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll(); // run once on mount
+        updateActive();
         return () => {
             window.removeEventListener('scroll', handleScroll);
-            if (throttleTimeout) clearTimeout(throttleTimeout);
+            clearTimeout(throttleTimeout);
         };
     }, []);
 
-    /* ─── Native smooth scroll ─── */
-    const scrollTo = useCallback((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-            const top = el.offsetTop - 80;
-            window.scrollTo({ top, behavior: 'smooth' });
-        }
-        setIsOpen(false);
-    }, []);
+    useEffect(() => {
+        if (!isOpen) return undefined;
+        const handleKey = (e) => {
+            if (e.key !== 'Escape') return;
+            setIsOpen(false);
+            menuButtonRef.current?.focus();
+        };
+        document.addEventListener('keydown', handleKey);
+        return () => document.removeEventListener('keydown', handleKey);
+    }, [isOpen]);
 
     return (
-        <header className="fixed top-0 w-full bg-black/80 backdrop-blur-xl border-b border-white/5 z-50">
-            <nav className="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-                {/* Logo */}
-                <button
-                    onClick={() => scrollTo('home')}
-                    className="cursor-pointer bg-transparent border-none flex items-center"
+        <header className="fixed top-0 z-50 w-full border-b border-tinta/20 bg-latar px-4 text-base text-tinta">
+            <nav className="mx-auto flex h-[calc(4rem-1px)] max-w-6xl items-center justify-between">
+                <a
+                    href="#home"
+                    onClick={() => setIsOpen(false)}
+                    className="inline-flex min-h-[2.75rem] items-center text-xl font-extrabold hover:underline hover:decoration-2 hover:underline-offset-4"
                 >
-                    <img
-                        src={`${process.env.PUBLIC_URL}/logo.webp`}
-                        alt="Logo"
-                        className="w-12 h-12 object-contain"
-                        style={{ filter: 'brightness(0) invert(1)' }}
-                    />
+                    Yunus
+                </a>
+
+                <button
+                    ref={menuButtonRef}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls="main-menu"
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="min-h-[2.75rem] rounded border border-tinta px-4 font-semibold hover:bg-salah active:bg-tinta active:text-black lg:hidden"
+                >
+                    Menu
                 </button>
 
-                {/* Desktop Nav + Lang Toggle */}
-                <div className="hidden md:flex items-center space-x-1">
-                    {navItems.map((sec) => (
-                        <button
-                            key={sec}
-                            onClick={() => scrollTo(sec)}
-                            className={`px-4 py-2 rounded-lg text-sm font-medium cursor-pointer transition-all duration-300 bg-transparent border-none ${activeSection === sec
-                                ? 'text-white bg-white/10'
-                                : 'text-slate-400 hover:text-white'
-                                }`}
-                        >
-                            {t.navLabels[sec]}
-                        </button>
+                <ul
+                    id="main-menu"
+                    className={`${isOpen ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-tinta/20 bg-latar px-4 py-2 lg:static lg:flex lg:max-h-none lg:items-center lg:gap-6 lg:overflow-visible lg:border-0 lg:p-0`}
+                >
+                    {sections.map((id) => (
+                        <li key={id}>
+                            <a
+                                href={`#${id}`}
+                                aria-current={activeSection === id ? 'true' : undefined}
+                                onClick={() => setIsOpen(false)}
+                                className="nav-link"
+                            >
+                                {t.navLabels[id]}
+                            </a>
+                        </li>
                     ))}
-
-                    {/* Language Toggle */}
-                    <button
-                        onClick={toggleLang}
-                        className="ml-2 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all duration-300 bg-white/5 border border-white/10 hover:border-white/30 hover:bg-white/5 text-slate-300 hover:text-white"
-                        aria-label="Toggle language"
-                    >
-                        {lang === 'id' ? 'EN' : 'ID'}
-                    </button>
-                </div>
-
-                {/* Mobile: Lang Toggle + Menu */}
-                <div className="flex md:hidden items-center gap-2">
-                    <button
-                        onClick={toggleLang}
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all duration-300 bg-white/5 border border-white/10 text-slate-300"
-                        aria-label="Toggle language"
-                    >
-                        {lang === 'id' ? 'EN' : 'ID'}
-                    </button>
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className="text-white/80 hover:text-white transition-colors p-2 bg-transparent border-none"
-                        aria-label="Toggle menu"
-                    >
-                        {isOpen ? <HiX size={24} /> : <HiMenuAlt3 size={24} />}
-                    </button>
-                </div>
+                    <li>
+                        <button
+                            type="button"
+                            lang={lang === 'id' ? 'en' : 'id'}
+                            onClick={toggleLang}
+                            className="my-2 min-h-[2.75rem] rounded border border-tinta px-4 font-semibold hover:bg-salah active:bg-tinta active:text-black lg:my-0"
+                        >
+                            {t.switchLanguage}
+                        </button>
+                    </li>
+                </ul>
             </nav>
-
-            {/* Mobile Menu */}
-            <div
-                className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
-                    }`}
-            >
-                <div className="px-4 pb-4 space-y-1 bg-black/95 backdrop-blur-xl">
-                    {navItems.map((sec) => (
-                        <button
-                            key={sec}
-                            onClick={() => scrollTo(sec)}
-                            className={`block w-full text-left px-4 py-3 rounded-lg cursor-pointer transition-all bg-transparent border-none ${activeSection === sec
-                                ? 'text-white bg-white/10'
-                                : 'text-slate-400 hover:text-white hover:bg-white/5'
-                                }`}
-                        >
-                            {t.navLabels[sec]}
-                        </button>
-                    ))}
-                </div>
-            </div>
         </header>
     );
 }

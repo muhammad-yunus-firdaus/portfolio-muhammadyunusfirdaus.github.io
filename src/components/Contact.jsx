@@ -52,29 +52,25 @@ export default function Contact() {
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             <div className="max-w-4xl mx-auto text-center">
-                <h2 className="section-title" data-aos="fade-right">
+                <h2 className="section-title">
                     {t.contactTitle}
                 </h2>
 
                 <p
                     className="text-slate-400 max-w-lg mx-auto mb-12 leading-relaxed"
-                    data-aos="fade-left"
-                    data-aos-delay="100"
                 >
                     {t.contactDescription}
                 </p>
 
                 {/* Contact Cards Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    {contactChannels.map(({ icon: Icon, label, value, href, iconColor, hoverBg, hoverText }, i) => (
+                    {contactChannels.map(({ icon: Icon, label, value, href, iconColor, hoverBg, hoverText }) => (
                         <a
                             key={label}
                             href={href}
                             target={href.startsWith('mailto:') ? '_self' : '_blank'}
                             rel="noopener noreferrer"
                             className={`glass-card rounded-xl p-4 sm:p-6 group transition-all duration-300 text-left ${hoverBg}`}
-                            data-aos={i % 2 === 0 ? 'fade-right' : 'fade-left'}
-                            data-aos-delay={i * 100}
                         >
                             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                                 <div className="p-3 sm:p-3.5 rounded-xl bg-white/5 border border-white/10 group-hover:border-transparent group-hover:scale-110 transition-all duration-300 shrink-0">

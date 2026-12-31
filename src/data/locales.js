@@ -1,9 +1,7 @@
 const locales = {
     id: {
         /* ─── Navbar ─── */
-        navItems: ['home', 'about', 'experience', 'skills', 'certificates', 'projects', 'contact'],
         navLabels: {
-            home: 'Beranda',
             about: 'Tentang',
             experience: 'Pengalaman',
             skills: 'Keahlian',
@@ -11,10 +9,34 @@ const locales = {
             projects: 'Proyek',
             contact: 'Kontak',
         },
+        switchLanguage: 'English',
 
         /* ─── Hero ─── */
-        heroWelcome: 'Selamat datang di portfolio saya',
-        heroGreeting: 'Halo, Saya',
+        heroIntro:
+            'Mahasiswa Teknik Informatika. Saya membangun sistem AI, model machine learning, dan aplikasi web.',
+        heroLookingFor: 'Mencari magang dan posisi junior.',
+        heroViewProjects: 'Lihat proyek',
+        heroDownloadCv: 'Unduh CV',
+        heroSendEmail: 'Kirim email',
+
+        /* ─── Shoe classification test ─── */
+        shoeTest: {
+            title: 'Hasil uji model klasifikasi sepatu',
+            actual: 'Asli',
+            legendCorrect: 'Tebakan benar',
+            legendWrong: 'Tebakan salah',
+            cellLabel: (actual, predicted, count) =>
+                `Sepatu asli ${actual}, tebakan model ${predicted}: ${count} gambar`,
+            summary: (correct, total, percent) =>
+                `${correct} dari ${total} gambar uji ditebak benar, akurasi ${percent}%.`,
+            correct: (count, total, label) => `${count} dari ${total} ${label} ditebak benar.`,
+            wrong: (count, actual, predicted) =>
+                count === 0
+                    ? `Tidak ada ${actual} yang ditebak sebagai ${predicted}.`
+                    : `${count} ${actual} salah ditebak sebagai ${predicted}.`,
+            howToRead: 'Baris: sepatu asli. Kolom: tebakan model. Tekan kotak untuk melihat artinya.',
+            note: 'Proyek kelompok, MobileNet. Bagian saya: menguji model.',
+        },
 
         /* ─── About ─── */
         aboutTitle: 'Tentang Saya',
@@ -61,9 +83,6 @@ const locales = {
         /* ─── Footer ─── */
         footerCopyright: 'Muhammad Yunus Firdaus.',
 
-        /* ─── Loading ─── */
-        loadingText: 'Memuat...',
-
         /* ─── Bio ─── */
         bioShort:
             'Saya adalah individu yang teliti dan bermotivasi tinggi dalam bekerja dengan pengalaman sebagai IT Support serta Teknisi Hardware dalam pemeliharaan perangkat dan infrastruktur jaringan. Memiliki minat yang mendalam dalam pengembangan teknologi web, cloud computing, machine learning, serta artificial intelligence (AI) untuk terus berkembang di industri teknologi modern.',
@@ -73,9 +92,7 @@ const locales = {
 
     en: {
         /* ─── Navbar ─── */
-        navItems: ['home', 'about', 'experience', 'skills', 'certificates', 'projects', 'contact'],
         navLabels: {
-            home: 'Home',
             about: 'About',
             experience: 'Experience',
             skills: 'Skills',
@@ -83,10 +100,34 @@ const locales = {
             projects: 'Projects',
             contact: 'Contact',
         },
+        switchLanguage: 'Indonesia',
 
         /* ─── Hero ─── */
-        heroWelcome: 'Welcome to my portfolio',
-        heroGreeting: "Hello, I'm",
+        heroIntro:
+            'Informatics Engineering student. I build AI systems, machine learning models, and web applications.',
+        heroLookingFor: 'Looking for internships and junior roles.',
+        heroViewProjects: 'View projects',
+        heroDownloadCv: 'Download CV',
+        heroSendEmail: 'Send email',
+
+        /* ─── Shoe classification test ─── */
+        shoeTest: {
+            title: 'Test results of the shoe classification model',
+            actual: 'Actual',
+            legendCorrect: 'Correct',
+            legendWrong: 'Wrong',
+            cellLabel: (actual, predicted, count) =>
+                `Actual shoe ${actual}, model prediction ${predicted}: ${count} ${count === 1 ? 'image' : 'images'}`,
+            summary: (correct, total, percent) =>
+                `${correct} of ${total} test images were predicted correctly, ${percent}% accuracy.`,
+            correct: (count, total, label) => `${count} of ${total} ${label} were predicted correctly.`,
+            wrong: (count, actual, predicted) =>
+                count === 0
+                    ? `No ${actual} were predicted as ${predicted}.`
+                    : `${count} ${actual} ${count === 1 ? 'was' : 'were'} wrongly predicted as ${predicted}.`,
+            howToRead: 'Rows: actual shoe. Columns: model prediction. Tap a cell to see what it means.',
+            note: 'Group project, MobileNet. My part: testing the model.',
+        },
 
         /* ─── About ─── */
         aboutTitle: 'About Me',
@@ -132,9 +173,6 @@ const locales = {
 
         /* ─── Footer ─── */
         footerCopyright: 'Muhammad Yunus Firdaus.',
-
-        /* ─── Loading ─── */
-        loadingText: 'Loading...',
 
         /* ─── Bio ─── */
         bioShort:

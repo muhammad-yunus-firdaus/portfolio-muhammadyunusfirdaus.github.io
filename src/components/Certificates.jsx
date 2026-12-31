@@ -16,7 +16,7 @@ function Lightbox({ image, title, onClose }) {
 
     return (
         <div
-            className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/80 backdrop-blur-sm animate-fadeIn"
+            className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/90 animate-fadeIn"
             onClick={onClose}
         >
             <div
@@ -68,7 +68,7 @@ function CertificateCard({ image, title, year, issuer, onView, viewText }) {
                 />
                 {/* View overlay */}
                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-black text-sm font-semibold bg-white/95 px-4 py-2 rounded-lg backdrop-blur-sm">
+                    <span className="text-black text-sm font-semibold bg-white/95 px-4 py-2 rounded-lg">
                         {viewText}
                     </span>
                 </div>
@@ -113,12 +113,12 @@ export default function Certificates() {
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             <div className="max-w-6xl mx-auto">
-                <h2 className="section-title" data-aos="fade-right">
+                <h2 className="section-title">
                     {t.certificatesTitle}
                 </h2>
 
                 {/* Filter Tabs */}
-                <div className="flex flex-wrap justify-center gap-2 mb-8" data-aos="fade-up">
+                <div className="flex flex-wrap justify-center gap-2 mb-8">
                     {filters.map((filter) => (
                         <button
                             key={filter.key}
@@ -135,11 +135,9 @@ export default function Certificates() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {filteredCertificates.map((cert, i) => (
+                    {filteredCertificates.map((cert) => (
                         <div
                             key={cert.title}
-                            data-aos={i % 2 === 0 ? 'fade-right' : 'fade-left'}
-                            data-aos-delay={i * 80}
                             className="h-full"
                         >
                             <CertificateCard

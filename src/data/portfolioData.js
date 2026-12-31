@@ -30,12 +30,32 @@ export const personalInfo = {
   majorId: 'Teknik Informatika',
   majorEn: 'Informatics Engineering',
   email: 'yunusfirdauss123@gmail.com',
+  cvUrl: '', // The CV link stays hidden while this is empty
   bioShort:
     'Saya adalah individu yang teliti dan bermotivasi tinggi dalam bekerja dengan pengalaman sebagai IT Support serta Teknisi Hardware dalam pemeliharaan perangkat dan infrastruktur jaringan. Memiliki minat yang mendalam dalam pengembangan teknologi web, cloud computing, machine learning, serta artificial intelligence (AI) untuk terus berkembang di industri teknologi modern.',
   bioLong:
     'Didukung keahlian dalam membangun aplikasi web fungsional serta kemampuan memanfaatkan teknologi AI untuk meningkatkan efisiensi kerja, saya siap memberikan kontribusi yang inovatif dan efektif bagi perusahaan, baik secara tim maupun individu.',
 };
 
+
+/* ─── Shoe classification test ─── */
+// Rows = actual shoe, columns = model prediction, both in the order of `labels`
+export const shoeTest = {
+  labels: ['Adidas', 'Converse', 'Nike'],
+  matrix: [
+    [33, 3, 2],
+    [0, 37, 1],
+    [2, 0, 36],
+  ],
+};
+
+export function getShoeTestTotals() {
+  const { matrix } = shoeTest;
+  return {
+    total: matrix.flat().reduce((sum, n) => sum + n, 0),
+    correct: matrix.reduce((sum, row, i) => sum + row[i], 0),
+  };
+}
 
 /* ─── Skills ─── */
 export const skills = [

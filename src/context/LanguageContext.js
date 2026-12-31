@@ -9,6 +9,7 @@ export function LanguageProvider({ children }) {
 
     useEffect(() => {
         localStorage.setItem('portfolio-lang', lang);
+        document.documentElement.lang = lang;
     }, [lang]);
 
     const toggleLang = () => {

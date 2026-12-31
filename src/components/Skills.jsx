@@ -24,18 +24,16 @@ export default function Skills() {
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             <div className="max-w-6xl mx-auto">
-                <h2 className="section-title" data-aos="fade-left">
+                <h2 className="section-title">
                     {t.skillsTitle}
                 </h2>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5">
-                    {skills.map((skill, i) => {
+                    {skills.map((skill) => {
                         const IconComp = iconMap[skill.iconName];
                         return (
                             <div
                                 key={skill.nameId}
-                                data-aos={i % 2 === 0 ? 'fade-right' : 'fade-left'}
-                                data-aos-delay={i * 60}
                                 className="glass-card rounded-xl p-6 text-center group hover:border-white/20 cursor-default transition-all duration-300"
                             >
                                 <div className="flex flex-col items-center gap-3">

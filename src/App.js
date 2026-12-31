@@ -1,8 +1,6 @@
-import React, { useEffect, Suspense, lazy } from 'react';
+import React, { Suspense, lazy } from 'react';
 
 import { LanguageProvider } from './context/LanguageContext';
-import CustomCursor from './components/CustomCursor';
-import LoadingScreen from './components/LoadingScreen';
 import BackToTop from './components/BackToTop';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -17,71 +15,43 @@ const Contact      = lazy(() => import('./components/Contact'));
 const Footer       = lazy(() => import('./components/Footer'));
 
 export default function App() {
-  useEffect(() => {
-    // AOS is only useful on desktop (it's already disabled on mobile via config).
-    // Dynamic-import both AOS JS and its CSS so mobile devices never download them.
-    const isMobile = window.matchMedia('(hover: none), (pointer: coarse)').matches;
-    if (!isMobile) {
-      Promise.all([
-        import('aos'),
-        import('aos/dist/aos.css'),
-      ]).then(([{ default: AOS }]) => {
-        AOS.init({
-          duration: 500,
-          once: false,
-          mirror: true,
-          easing: 'ease-out-quad',
-          offset: 50,
-          delay: 0,
-          anchorPlacement: 'bottom-bottom',
-          throttleDelay: 99,
-          debounceDelay: 50,
-          disable: false, // already guarded by the isMobile check above
-        });
-        AOS.refresh();
-      });
-    }
-  }, []);
-
   return (
     <LanguageProvider>
-      <div className="bg-black text-white min-h-screen w-full overflow-x-hidden custom-cursor">
-        <LoadingScreen />
-        <CustomCursor />
+      <div className="bg-black text-white min-h-screen w-full overflow-x-hidden">
         <Navbar />
         <main>
           <Hero />
           <About />
 
           {/* Experience — ~900px tall on mobile */}
-          <Suspense fallback={<SectionSkeleton minHeight="900px" />}>
-            <LazySection id="experience">
+          <LazySection id="experience">
+            <Suspense fallback={<SectionSkeleton minHeight="900px" />}>
               <Experience />
-            </LazySection>
-          </Suspense>
+            </Suspense>
+          </LazySection>
 
           <Skills />
 
           {/* Certificates — ~600px tall on mobile */}
-          <Suspense fallback={<SectionSkeleton minHeight="600px" />}>
-            <LazySection id="certificates">
+          <LazySection id="certificates">
+            <Suspense fallback={<SectionSkeleton minHeight="600px" />}>
               <Certificates />
-            </LazySection>
-          </Suspense>
+            </Suspense>
+          </LazySection>
 
           {/* Projects — ~1200px tall on mobile */}
-          <Suspense fallback={<SectionSkeleton minHeight="1200px" />}>
-            <LazySection id="projects">
+          <LazySection id="projects">
+            <Suspense fallback={<SectionSkeleton minHeight="1200px" />}>
               <Projects />
-            </LazySection>
-          </Suspense>
+            </Suspense>
+          </LazySection>
 
           {/* Contact — ~500px tall on mobile */}
-          <Suspense fallback={<SectionSkeleton minHeight="500px" />}>
-            <LazySection id="contact">
+          <LazySection id="contact">
+            <Suspense fallback={<SectionSkeleton minHeight="500px" />}>
               <Contact />
-            </LazySection>
-          </Suspense>
+            </Suspense>
+          </LazySection>
         </main>
 
         {/* Footer — ~150px tall */}

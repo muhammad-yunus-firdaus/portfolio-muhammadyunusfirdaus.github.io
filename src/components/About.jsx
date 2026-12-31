@@ -13,12 +13,12 @@ export default function About() {
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             <div className="max-w-4xl mx-auto">
-                <h2 className="section-title" data-aos="fade-right">
+                <h2 className="section-title">
                     {t.aboutTitle}
                 </h2>
 
                 <div className="space-y-6">
-                    <h3 className="text-2xl font-bold text-white" data-aos="fade-right">
+                    <h3 className="text-2xl font-bold text-white">
                         {t.aboutSubtitle}{' '}
                         <span className="bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
                             {t.aboutHighlight}
@@ -26,15 +26,15 @@ export default function About() {
                         {t.aboutSuffix}
                     </h3>
 
-                    <p className="text-slate-300 leading-relaxed" data-aos="fade-left">
+                    <p className="text-slate-300 leading-relaxed">
                         {t.bioShort}
                     </p>
-                    <p className="text-slate-400 leading-relaxed" data-aos="fade-right">
+                    <p className="text-slate-400 leading-relaxed">
                         {t.bioLong}
                     </p>
 
                     {/* Personal Info */}
-                    <div className="glass-card rounded-xl p-6 mt-6" data-aos="fade-left">
+                    <div className="glass-card rounded-xl p-6 mt-6">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {[
                                 { key: 'name', value: personalInfo.name },

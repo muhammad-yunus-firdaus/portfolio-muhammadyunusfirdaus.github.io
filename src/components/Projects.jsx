@@ -389,16 +389,14 @@ export default function Projects() {
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             <div className="max-w-5xl mx-auto">
-                <h2 className="section-title" data-aos="fade-left">
+                <h2 className="section-title">
                     {t.projectsTitle}
                 </h2>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                    {projects.map((proj, i) => (
+                    {projects.map((proj) => (
                         <div
                             key={proj.titleId}
-                            data-aos={i % 2 === 0 ? 'fade-right' : 'fade-left'}
-                            data-aos-delay={i * 80}
                             className="h-full"
                         >
                             <ProjectCard
@@ -413,7 +411,7 @@ export default function Projects() {
                 </div>
 
                 {/* View More */}
-                <div className="text-center mt-10" data-aos="fade-up">
+                <div className="text-center mt-10">
                     <a
                         href="https://github.com/muhammad-yunus-firdaus"
                         target="_blank"

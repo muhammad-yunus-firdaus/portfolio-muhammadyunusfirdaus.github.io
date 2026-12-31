@@ -2,8 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Google Font loaded via <link> in index.html (preconnect + preload) ─── */
-/* DO NOT add @import here — it causes a second blocking font request         */
+/* ─── Font: one self-hosted variable file, latin subset (license: fonts/OFL.txt) ─── */
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 800;
+  src: url('./fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2') format('woff2');
+}
 
 /* ─── Base Styles ─── */
 * {
@@ -14,13 +20,11 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 4rem; /* navbar height */
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background-color: #000000;
-  color: #f1f5f9;
+  @apply bg-latar font-sans text-tinta;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -53,89 +57,23 @@ body {
   background-clip: text;
 }
 
-/* ─── Glass Card — GPU optimized ─── */
+/* ─── Card for the dark sections ─── */
 .glass-card {
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(15, 15, 15, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.06);
-  /* backdrop-filter only on desktop — too expensive on mobile GPU */
-  backdrop-filter: blur(12px);
   transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
-/* On mobile: remove backdrop-filter to save GPU, use opaque bg instead */
-@media (max-width: 767px) {
-  .glass-card {
-    background: rgba(15, 15, 15, 0.95);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
 .glass-card:hover {
-  background: rgba(20, 20, 20, 0.8);
+  background: rgba(20, 20, 20, 0.95);
   border-color: rgba(255, 255, 255, 0.15);
   transform: translateY(-2px);
-}
-
-/* ─── Active Nav Link ─── */
-.nav-active {
-  color: #ffffff !important;
-  background: rgba(255, 255, 255, 0.08);
 }
 
 /* ─── Selection ─── */
 ::selection {
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
-}
-
-/* ─── Pulse Slow Animation ─── */
-@keyframes pulse-slow {
-  0%,
-  100% {
-    opacity: 0.4;
-  }
-
-  50% {
-    opacity: 0.6;
-  }
-}
-
-.animate-pulse-slow {
-  animation: pulse-slow 4s ease-in-out infinite;
-}
-
-/* ─── Spinning gradient for photo bg — desktop only ─── */
-@keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@keyframes spin-reverse {
-  from { transform: rotate(360deg); }
-  to   { transform: rotate(0deg); }
-}
-
-/* Only run heavy spin animations on devices with actual hover (desktop) */
-@media (hover: hover) and (pointer: fine) {
-  .animate-spin-slow {
-    animation: spin-slow 10s linear infinite;
-    will-change: transform;
-  }
-
-  .animate-spin-reverse {
-    animation: spin-reverse 14s linear infinite;
-    will-change: transform;
-  }
-}
-
-/* On mobile/touch: stop the spinning animations entirely */
-@media (hover: none), (pointer: coarse) {
-  .animate-spin-slow,
-  .animate-spin-reverse {
-    animation: none;
-    opacity: 0.3;
-  }
 }
 
 /* ─── Lightbox Fade In ─── */
@@ -156,64 +94,61 @@ body {
   overflow: hidden;
 }
 
-/* ─── Smooth Scroll ─── */
-html,
-body {
-  scroll-behavior: smooth;
+/* ─── Keyboard focus ─── */
+:focus-visible {
+  outline: 3px solid theme('colors.fokus');
+  outline-offset: 2px;
 }
 
-/* ─── Custom Cursor (desktop only) ─── */
-@media (hover: hover) and (pointer: fine) {
-  .custom-cursor,
-  .custom-cursor * {
-    cursor: none !important;
+/* ─── Navbar links: the current section is underlined, not only recolored ─── */
+.nav-link {
+  @apply flex min-h-[2.75rem] items-center underline-offset-[6px] lg:min-w-[2.75rem] lg:justify-center;
+}
+
+.nav-link:hover {
+  @apply underline decoration-1;
+}
+
+.nav-link:active,
+.nav-link[aria-current] {
+  @apply underline decoration-[3px];
+}
+
+/* ─── Matrix cells ─── */
+.matrix-cell {
+  @apply relative block h-16 w-full cursor-pointer rounded-sm text-2xl tabular-nums md:h-20 lg:text-3xl;
+}
+
+/* Keep the whole focus outline above the neighbouring cells */
+.matrix-cell:focus-visible {
+  @apply z-10;
+}
+
+/* Black band around the outline, so it does not merge with a light neighbouring cell */
+.matrix-cell:focus-visible::before {
+  @apply pointer-events-none absolute -inset-[7px] rounded border-2 border-latar;
+  content: '';
+}
+
+/* Selected cell: an inner frame in the text color, separate from the focus outline */
+.matrix-cell[aria-pressed='true']::after {
+  @apply absolute inset-1 rounded-[1px] border-[3px] border-current;
+  content: '';
+}
+
+@media (hover: hover) {
+  .matrix-cell:hover {
+    @apply underline decoration-2 underline-offset-4;
   }
 }
 
-/* ─── AOS — backface-visibility for compositing, no global will-change ─── */
-/* Removed global will-change: transform,opacity — too many GPU layers on mobile */
-[data-aos] {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-[data-aos].aos-animate {
-  transition-duration: 500ms !important;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-[data-aos]:not(.aos-animate) {
-  transition-duration: 350ms !important;
-}
-
-/* ─── Loading Screen Animations ─── */
-@keyframes pulse-logo {
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 0.7;
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
-
-  50% {
-    transform: scale(1.1);
-    opacity: 1;
-  }
-}
-
-.animate-pulse-logo {
-  animation: pulse-logo 1.5s ease-in-out infinite;
-}
-
-@keyframes loading-bar {
-  0%   { width: 0%; }
-  100% { width: 100%; }
-}
-
-.animate-loading-bar {
-  animation: loading-bar 1.2s ease-out forwards;
-}
-
-/* ─── Duration utility ─── */
-.duration-600 {
-  transition-duration: 600ms;
 }

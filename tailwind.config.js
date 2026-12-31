@@ -4,17 +4,16 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Atkinson Hyperlegible Next"', 'Verdana', 'sans-serif'],
       },
-
-      animation: {
-        'pulse-slow': 'pulse-slow 4s ease-in-out infinite',
-      },
-      keyframes: {
-        'pulse-slow': {
-          '0%, 100%': { opacity: '0.4' },
-          '50%': { opacity: '0.6' },
-        },
+      colors: {
+        latar: '#000000',
+        tinta: '#ffffff',
+        fokus: '#ffffff',
+        // Matrix cells: correct, wrong, zero
+        benar: '#ffffff',
+        salah: '#3a3a3a',
+        nol: { DEFAULT: '#121212', teks: '#9a9a9a' },
       },
     },
   },

@@ -242,7 +242,7 @@ function TimelineColumn({ items, lang, onOpenGallery }) {
 
                     if (exp.isGrouped) {
                         return (
-                            <div key={i} className="relative pl-12" data-aos="fade-up" data-aos-delay={i * 100}>
+                            <div key={i} className="relative pl-12">
                                 <div className="absolute left-1.5 w-6 h-6 rounded-full bg-black border-2 border-white/20 flex items-center justify-center">
                                     <Icon className="text-slate-300 text-[10px]" />
                                 </div>
@@ -316,7 +316,7 @@ function TimelineColumn({ items, lang, onOpenGallery }) {
 
                     const points = lang === 'id' ? exp.pointsId : exp.pointsEn;
                     return (
-                        <div key={i} className="relative pl-12" data-aos="fade-up" data-aos-delay={i * 100}>
+                        <div key={i} className="relative pl-12">
                             <div className="absolute left-1.5 w-6 h-6 rounded-full bg-black border-2 border-white/20 flex items-center justify-center">
                                 <Icon className="text-slate-300 text-[10px]" />
                             </div>
@@ -381,7 +381,7 @@ function ExperienceLightbox({ images, title, activeIndex, setActiveIndex, onClos
 
     return (
         <div
-            className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/90 backdrop-blur-sm animate-fadeIn"
+            className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/90 animate-fadeIn"
             onClick={onClose}
         >
             <div
@@ -462,14 +462,14 @@ export default function Experience() {
             <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
             <div className="max-w-6xl mx-auto">
-                <h2 className="section-title" data-aos="fade-right">
+                <h2 className="section-title">
                     {t.experienceTitle}
                 </h2>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                     {/* Left — Work Experience */}
                     <div>
-                        <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2" data-aos="fade-right">
+                        <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-white" />
                             {t.workExpLabel}
                         </h3>
@@ -478,7 +478,7 @@ export default function Experience() {
 
                     {/* Right — Organizational Experience */}
                     <div>
-                        <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2" data-aos="fade-left">
+                        <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
                             <span className="w-2 h-2 rounded-full bg-white" />
                             {t.orgExpLabel}
                         </h3>
