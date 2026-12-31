@@ -10,7 +10,13 @@ const path = require('path');
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
 const GROUPS = [
-  { out: 'profile', width: 480, maxKB: 25, files: ['profile.webp'] },
+  {
+    out: 'profile',
+    width: 420,
+    maxKB: 25,
+    crop: { left: 95, top: 165, width: 420, height: 560 },
+    files: ['profile.webp'],
+  },
   {
     out: 'projects',
     width: 720,
@@ -29,10 +35,12 @@ const GROUPS = [
   },
 ];
 
-async function makeThumb(file, { out, width, maxKB }) {
+async function makeThumb(file, { out, width, maxKB, crop }) {
   // Highest quality that fits the size limit
   for (let quality = 85; quality >= 40; quality -= 5) {
-    const { data, info } = await sharp(path.join(PUBLIC_DIR, file))
+    const image = sharp(path.join(PUBLIC_DIR, file));
+    if (crop) image.extract(crop);
+    const { data, info } = await image
       .resize({ width, withoutEnlargement: true })
       .webp({ quality, effort: 6 })
       .toBuffer({ resolveWithObject: true });

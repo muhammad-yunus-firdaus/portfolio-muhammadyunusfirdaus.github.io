@@ -63,29 +63,31 @@ export default function Gallery({ title, note, sets, onClose }) {
 
                 <img src={image.src} alt={image[lang]} className="gallery-image" />
 
-                <div className="mt-3.5">
-                    <p aria-live="polite">
-                        {image[lang]}
-                        {hasMany && `, ${t.position(index + 1, images.length)}`}
-                    </p>
-                    {note && <p className="text-base text-redup">{note}</p>}
-                </div>
-
-                {/* Stays visible when a short screen makes the dialog scroll */}
-                <div className="sticky bottom-0 mt-1 flex flex-wrap justify-end gap-2.5 bg-kartu py-2">
-                    {hasMany && (
-                        <>
-                            <button type="button" onClick={() => move(-1)} className="btn">
-                                {t.previous}
-                            </button>
-                            <button type="button" onClick={() => move(1)} className="btn">
-                                {t.next}
-                            </button>
-                        </>
-                    )}
-                    <button type="button" onClick={close} className="btn btn-primary">
-                        {t.close}
-                    </button>
+                {/* Sticky, so Close stays visible when a short screen makes the dialog scroll.
+                    On narrow screens only the buttons stick, and the text scrolls with the image. */}
+                <div className="max-md:contents md:sticky md:bottom-0 md:mt-1.5 md:flex md:items-center md:justify-between md:gap-6 md:bg-kartu md:py-2">
+                    <div className="min-w-0 max-md:mt-3.5">
+                        <p aria-live="polite">
+                            {image[lang]}
+                            {hasMany && `, ${t.position(index + 1, images.length)}`}
+                        </p>
+                        {note && <p className="text-base text-redup">{note}</p>}
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-2.5 max-md:sticky max-md:bottom-0 max-md:mt-1 max-md:bg-kartu max-md:py-2 md:shrink-0 md:flex-nowrap">
+                        {hasMany && (
+                            <>
+                                <button type="button" onClick={() => move(-1)} className="btn">
+                                    {t.previous}
+                                </button>
+                                <button type="button" onClick={() => move(1)} className="btn">
+                                    {t.next}
+                                </button>
+                            </>
+                        )}
+                        <button type="button" onClick={close} className="btn btn-primary">
+                            {t.close}
+                        </button>
+                    </div>
                 </div>
             </div>
         </dialog>

@@ -95,6 +95,14 @@
     max-height: max(9rem, min(70vh, 94vh - 11rem));
     max-height: max(9rem, min(70dvh, 94dvh - 11rem));
   }
+
+  /* Also leaves room for the User and Admin buttons and a caption and role of two lines each */
+  @media (min-width: 768px) {
+    .gallery-image {
+      max-height: max(9rem, 94vh - 14.5rem);
+      max-height: max(9rem, min(70dvh, 94dvh - 14.5rem));
+    }
+  }
 }
 
 /* ─── Reduced motion ─── */

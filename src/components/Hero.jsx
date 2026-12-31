@@ -53,8 +53,8 @@ export default function Hero() {
                 <img
                     ref={photoRef}
                     src={profilePhoto}
-                    width="480"
-                    height="640"
+                    width="420"
+                    height="560"
                     alt={t.photoAlt}
                     fetchPriority="high"
                     className="h-auto w-full rounded-[14px] transition-transform duration-200 ease-out"
