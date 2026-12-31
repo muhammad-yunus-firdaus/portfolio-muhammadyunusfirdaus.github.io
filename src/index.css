@@ -18,13 +18,23 @@
   box-sizing: border-box;
 }
 
+/* Notch and home indicator insets, 0 on screens without them */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4rem; /* navbar height */
+  scroll-padding-top: calc(4rem + var(--safe-top)); /* navbar height */
 }
 
 body {
   @apply bg-latar font-sans text-tinta;
+  padding-right: var(--safe-right);
+  padding-left: var(--safe-left);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -64,10 +74,12 @@ body {
   transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
 }
 
-.glass-card:hover {
-  background: rgba(20, 20, 20, 0.95);
-  border-color: rgba(255, 255, 255, 0.15);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .glass-card:hover {
+    background: rgba(20, 20, 20, 0.95);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
 }
 
 /* ─── Selection ─── */
@@ -86,14 +98,6 @@ body {
   animation: fadeIn 0.25s ease-out;
 }
 
-/* ─── Line Clamp Utility ─── */
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
 /* ─── Keyboard focus ─── */
 :focus-visible {
   outline: 3px solid theme('colors.fokus');
@@ -105,13 +109,73 @@ body {
   @apply flex min-h-[2.75rem] items-center underline-offset-[6px] lg:min-w-[2.75rem] lg:justify-center;
 }
 
-.nav-link:hover {
-  @apply underline decoration-1;
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    @apply underline decoration-1;
+  }
 }
 
 .nav-link:active,
 .nav-link[aria-current] {
   @apply underline decoration-[3px];
+}
+
+/* Small screens: the open menu scrolls inside the visible height.
+   dvh follows the Safari address bar, vh is the fallback. */
+@media (max-width: 1023.98px) {
+  .menu-panel {
+    @apply overflow-y-auto overscroll-contain;
+    max-height: calc(100vh - 4rem - var(--safe-top));
+    max-height: calc(100dvh - 4rem - var(--safe-top));
+    padding: 0.5rem calc(1rem + var(--safe-right)) calc(0.5rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+  }
+}
+
+/* ─── Modals: the close button stays put, only .modal-scroll scrolls ─── */
+.modal-overlay {
+  @apply fixed inset-x-0 top-0 z-[9000] flex items-center justify-center bg-black/90;
+  height: 100vh;
+  height: 100dvh;
+  padding: calc(0.5rem + var(--safe-top)) calc(1rem + var(--safe-right)) calc(0.5rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+}
+
+.modal-panel {
+  @apply relative flex max-h-full w-full flex-col;
+}
+
+.modal-scroll {
+  @apply min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain;
+}
+
+.modal-close {
+  @apply flex h-11 w-11 shrink-0 items-center justify-center self-end text-xl text-white/70 hover:text-white;
+}
+
+/* Leaves room for the close button, tabs and caption; never smaller than 10rem */
+.modal-image {
+  @apply h-auto w-full rounded-xl object-contain;
+  max-height: max(10rem, calc(100vh - 11rem));
+  max-height: max(10rem, calc(100dvh - 11rem));
+}
+
+.modal-arrow {
+  @apply absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white hover:bg-black;
+}
+
+/* ─── Gallery dialog: fills the screen, the close button stays above the scrolling part ─── */
+.gallery {
+  @apply m-0 h-screen max-h-none w-full max-w-none flex-col gap-3 bg-latar text-tinta;
+  height: 100dvh;
+  padding: calc(0.75rem + var(--safe-top)) calc(1rem + var(--safe-right)) calc(0.75rem + var(--safe-bottom)) calc(1rem + var(--safe-left));
+}
+
+.gallery[open] {
+  @apply flex;
+}
+
+/* The page behind an open gallery does not scroll */
+body:has(.gallery[open]) {
+  overflow: hidden;
 }
 
 /* ─── Matrix cells ─── */
@@ -136,7 +200,7 @@ body {
   content: '';
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .matrix-cell:hover {
     @apply underline decoration-2 underline-offset-4;
   }

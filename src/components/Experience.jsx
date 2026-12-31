@@ -381,60 +381,62 @@ function ExperienceLightbox({ images, title, activeIndex, setActiveIndex, onClos
 
     return (
         <div
-            className="fixed inset-0 z-[9000] flex items-center justify-center bg-black/90 animate-fadeIn"
+            className="modal-overlay animate-fadeIn"
             onClick={onClose}
         >
             <div
-                className="relative max-w-3xl w-[90%] max-h-[85vh] flex flex-col items-center"
+                className="modal-panel max-w-3xl"
                 onClick={(e) => e.stopPropagation()}
             >
                 {/* Close Button */}
                 <button
                     onClick={onClose}
-                    className="absolute -top-12 right-0 text-white/70 hover:text-white text-2xl cursor-pointer bg-transparent border-none p-2 transition-colors duration-200"
+                    className="modal-close"
                     aria-label="Close"
                 >
                     ✕
                 </button>
 
-                {/* Main Content Area */}
-                <div className="relative w-full flex items-center justify-center group">
-                    {/* Navigation Buttons (only show if multiple images exist) */}
-                    {images.length > 1 && (
-                        <>
-                            <button
-                                onClick={handlePrev}
-                                className="absolute left-2 sm:-left-14 z-10 p-3 rounded-full bg-black/50 border border-white/10 text-white/80 hover:text-white hover:bg-black/80 transition-all cursor-pointer"
-                                aria-label="Previous image"
-                            >
-                                <FaChevronLeft size={18} />
-                            </button>
-                            <button
-                                onClick={handleNext}
-                                className="absolute right-2 sm:-right-14 z-10 p-3 rounded-full bg-black/50 border border-white/10 text-white/80 hover:text-white hover:bg-black/80 transition-all cursor-pointer"
-                                aria-label="Next image"
-                            >
-                                <FaChevronRight size={18} />
-                            </button>
-                        </>
-                    )}
+                <div className="modal-scroll">
+                    {/* Main Content Area */}
+                    <div className="relative w-full flex items-center justify-center group">
+                        {/* Navigation Buttons (only show if multiple images exist) */}
+                        {images.length > 1 && (
+                            <>
+                                <button
+                                    onClick={handlePrev}
+                                    className="modal-arrow left-2"
+                                    aria-label="Previous image"
+                                >
+                                    <FaChevronLeft size={18} />
+                                </button>
+                                <button
+                                    onClick={handleNext}
+                                    className="modal-arrow right-2"
+                                    aria-label="Next image"
+                                >
+                                    <FaChevronRight size={18} />
+                                </button>
+                            </>
+                        )}
 
-                    {/* Image */}
-                    <img
-                        src={`${process.env.PUBLIC_URL}${currentImage}`}
-                        alt={`${title} - ${activeIndex + 1}`}
-                        className="w-full h-auto max-h-[70vh] object-contain rounded-xl select-none"
-                    />
-                </div>
+                        {/* Image */}
+                        <img
+                            src={`${process.env.PUBLIC_URL}${currentImage}`}
+                            alt={`${title} - ${activeIndex + 1}`}
+                            className="modal-image select-none"
+                        />
+                    </div>
 
-                {/* Caption & Counter */}
-                <div className="text-center mt-4 space-y-1">
-                    <p className="text-white text-sm font-medium">{title}</p>
-                    {images.length > 1 && (
-                        <p className="text-slate-400 text-xs">
-                            {activeIndex + 1} / {images.length}
-                        </p>
-                    )}
+                    {/* Caption & Counter */}
+                    <div className="text-center mt-4 space-y-1">
+                        <p className="text-white text-sm font-medium">{title}</p>
+                        {images.length > 1 && (
+                            <p className="text-slate-400 text-xs">
+                                {activeIndex + 1} / {images.length}
+                            </p>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>

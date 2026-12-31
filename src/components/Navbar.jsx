@@ -49,8 +49,21 @@ export default function Navbar() {
         return () => document.removeEventListener('keydown', handleKey);
     }, [isOpen]);
 
+    // Rendered twice so the tab order matches both layouts: beside "Menu" on small
+    // screens, after the links on large ones. Only one is displayed at a time.
+    const languageButton = (
+        <button
+            type="button"
+            lang={lang === 'id' ? 'en' : 'id'}
+            onClick={toggleLang}
+            className="min-h-[2.75rem] rounded border border-tinta px-4 font-semibold hover:bg-salah active:bg-tinta active:text-black"
+        >
+            {t.switchLanguage}
+        </button>
+    );
+
     return (
-        <header className="fixed top-0 z-50 w-full border-b border-tinta/20 bg-latar px-4 text-base text-tinta">
+        <header className="fixed inset-x-0 top-0 z-50 border-b border-tinta/20 bg-latar pl-[calc(1rem+var(--safe-left))] pr-[calc(1rem+var(--safe-right))] pt-[var(--safe-top)] text-base text-tinta">
             <nav className="mx-auto flex h-[calc(4rem-1px)] max-w-6xl items-center justify-between">
                 <a
                     href="#home"
@@ -60,20 +73,23 @@ export default function Navbar() {
                     Yunus
                 </a>
 
-                <button
-                    ref={menuButtonRef}
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls="main-menu"
-                    onClick={() => setIsOpen(!isOpen)}
-                    className="min-h-[2.75rem] rounded border border-tinta px-4 font-semibold hover:bg-salah active:bg-tinta active:text-black lg:hidden"
-                >
-                    Menu
-                </button>
+                <div className="flex gap-2 lg:hidden">
+                    {languageButton}
+                    <button
+                        ref={menuButtonRef}
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls="main-menu"
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="min-h-[2.75rem] rounded border border-tinta px-4 font-semibold hover:bg-salah active:bg-tinta active:text-black"
+                    >
+                        Menu
+                    </button>
+                </div>
 
                 <ul
                     id="main-menu"
-                    className={`${isOpen ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-tinta/20 bg-latar px-4 py-2 lg:static lg:flex lg:max-h-none lg:items-center lg:gap-6 lg:overflow-visible lg:border-0 lg:p-0`}
+                    className={`${isOpen ? 'block' : 'hidden'} menu-panel absolute inset-x-0 top-full border-b border-tinta/20 bg-latar lg:static lg:flex lg:items-center lg:gap-6 lg:border-0`}
                 >
                     {sections.map((id) => (
                         <li key={id}>
@@ -87,16 +103,7 @@ export default function Navbar() {
                             </a>
                         </li>
                     ))}
-                    <li>
-                        <button
-                            type="button"
-                            lang={lang === 'id' ? 'en' : 'id'}
-                            onClick={toggleLang}
-                            className="my-2 min-h-[2.75rem] rounded border border-tinta px-4 font-semibold hover:bg-salah active:bg-tinta active:text-black lg:my-0"
-                        >
-                            {t.switchLanguage}
-                        </button>
-                    </li>
+                    <li className="hidden lg:block">{languageButton}</li>
                 </ul>
             </nav>
         </header>

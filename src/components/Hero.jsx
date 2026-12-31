@@ -12,11 +12,11 @@ export default function Hero() {
     const t = locales[lang];
 
     return (
-        <section id="home" className="bg-latar px-4 pt-16 text-tinta">
-            <div className="mx-auto grid max-w-6xl gap-10 py-8 md:grid-cols-[minmax(0,1fr)_21rem] md:items-center md:py-16 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:py-20 xl:grid-cols-[minmax(0,1fr)_34rem]">
+        <section id="home" className="bg-latar px-4 pt-[calc(4rem+var(--safe-top))] text-tinta">
+            <div className="mx-auto grid max-w-6xl gap-10 py-8 md:grid-cols-[minmax(0,1fr)_21rem] md:items-center md:py-16 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-16 lg:py-20 xl:grid-cols-[minmax(0,1fr)_34rem] short:items-start short:py-6">
                 <div>
                     <h1 className="text-4xl font-extrabold leading-[1.1] md:text-[2.5rem] lg:text-5xl xl:text-6xl xl:leading-[1.05]">
-                        Muhammad Yunus Firdaus
+                        {'Muhammad Yunus\u00a0Firdaus'}
                     </h1>
                     <p className="mt-5 max-w-[34rem] text-lg leading-7 lg:mt-6 lg:text-xl lg:leading-8">
                         {t.heroIntro}

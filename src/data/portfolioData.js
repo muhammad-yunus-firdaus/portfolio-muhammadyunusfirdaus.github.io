@@ -7,6 +7,7 @@ import {
   FaTools,
   FaDesktop,
 } from 'react-icons/fa';
+import locales from './locales';
 
 /* ─── Base URL for GitHub Pages ─── */
 const BASE_URL = process.env.PUBLIC_URL || '';
@@ -79,85 +80,90 @@ export const iconMap = {
 };
 
 /* ─── Projects ─── */
+// The numbers come from the test matrix, so they always match the one in the hero
+const getShoeResult = (lang) => {
+  const { total, correct } = getShoeTestTotals();
+  return locales[lang].shoeTest.summary(correct, total, Math.round((correct / total) * 100));
+};
+
 export const projects = [
   {
-    image: `${BASE_URL}/Images/manajemen-tugas/Dashboard_1.webp`,
-    titleId: 'Website Manajemen Tugas',
-    titleEn: 'Task Management Website',
-    shortDescId: 'Aplikasi manajemen tugas berbasis Django dan SQLite yang dibuat untuk mengatasi masalah produktivitas pribadi yang tidak teratur dan sulitnya menentukan skala prioritas tugas harian sebelum adanya pelacakan otomatis. Solusi ini menyediakan pencatatan tugas terstruktur, notifikasi deadline, serta dashboard statistik untuk memantau progress secara real-time.',
-    shortDescEn: 'A Django and SQLite-based task management web application built to address the challenges of unorganized personal productivity and the difficulty of managing daily task priorities before automated tracking. This solution provides structured task logging, deadline notifications, and a statistics dashboard to monitor progress in real-time.',
-    semester: 'Semester 4',
+    id: {
+      title: 'Klasifikasi Sepatu dengan CNN',
+      type: 'kelompok',
+      problem: 'Mengenali merek sepatu satu per satu secara manual memakan waktu.',
+      work: 'Menguji model yang dibuat kelompok kami.',
+      result: getShoeResult('id'),
+    },
+    en: {
+      title: 'Shoe Classification with CNN',
+      type: 'group project',
+      problem: 'Identifying shoe brands one by one by hand takes time.',
+      work: 'Tested the model our group built.',
+      result: getShoeResult('en'),
+    },
     year: '2025',
-    courseId: 'Project Mandiri',
-    courseEn: 'Independent Project',
-    typeId: 'Individu',
-    typeEn: 'Individual',
-    featuresId: [
-      'Autentikasi pengguna (Register, Login, Logout)',
-      'Dashboard statistik & progress tugas dengan grafik interaktif',
-      'CRUD manajemen daftar & detail tugas',
-      'Penjadwalan tugas harian (Jadwal Hari Ini)',
-      'Evaluasi mingguan kinerja & status tugas',
-      'Manajemen agenda kegiatan acara terstruktur',
-      'Notifikasi pengingat tugas mendekati deadline',
+    technologies: ['Python', 'TensorFlow', 'MobileNet', 'CNN'],
+    image: { src: `${BASE_URL}/Images/klasifikasi-sepatu/1.webp`, width: 1318, height: 524 },
+    gallery: [
+      {
+        images: [
+          `${BASE_URL}/Images/klasifikasi-sepatu/1.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/2.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/Model_loss_2.1.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/Model_accuracy_2.2.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/3.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/4.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/Confusion_matrix_4.1.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/5.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/6.webp`,
+          `${BASE_URL}/Images/klasifikasi-sepatu/7.webp`,
+        ],
+      },
     ],
-    featuresEn: [
-      'User authentication (Register, Login, Logout)',
-      'Statistics dashboard & task progress with interactive charts',
-      'CRUD management of task list & details',
-      'Daily task scheduling (Today\'s Schedule)',
-      'Weekly evaluation of performance & task status',
-      'Structured event calendar and activities management',
-      'Deadline reminder notifications for approaching tasks',
-    ],
-    demoLink: 'https://muhammadyunus.pythonanywhere.com/tugas/login/',
-    githubLink: 'https://github.com/muhammad-yunus-firdaus',
-    technologies: ['Python', 'Django', 'SQLite', 'HTML', 'CSS', 'JavaScript'],
-    previewImages: [
-      `${BASE_URL}/Images/manajemen-tugas/Login.webp`,
-      `${BASE_URL}/Images/manajemen-tugas/Dashboard_1.webp`,
-      `${BASE_URL}/Images/manajemen-tugas/Dashboard_2.webp`,
-      `${BASE_URL}/Images/manajemen-tugas/Daftar_tugas.webp`,
-      `${BASE_URL}/Images/manajemen-tugas/Detail_tugas.webp`,
-      `${BASE_URL}/Images/manajemen-tugas/Jadwal_hari_ini.webp`,
-      `${BASE_URL}/Images/manajemen-tugas/Evaluasi_mingguan.webp`,
-      `${BASE_URL}/Images/manajemen-tugas/Kegiatan_acara.webp`,
-    ],
+    demoLink: '', // The demo link stays hidden while this is empty
   },
   {
-    image: `${BASE_URL}/Images/futsal/admin/Kelola_Lapangan_Admin.webp`,
-    titleId: 'Website Pemesanan Lapangan Futsal',
-    titleEn: 'Futsal Court Booking Website',
-    shortDescId: 'Aplikasi web pemesanan lapangan futsal berbasis Laravel dan MySQL yang dibuat untuk menggantikan proses pemesanan manual yang sering memicu jadwal bentrok dan ketidakpastian ketersediaan lapangan. Solusi ini menyediakan sistem pemesanan online real-time dengan multi-role (Admin & User), manajemen jadwal transparan, serta pengelolaan data lapangan terpusat.',
-    shortDescEn: 'A Laravel and MySQL-based futsal court booking web application built to replace manual booking processes that often cause scheduling conflicts and availability uncertainty. This solution provides a real-time online booking system with multi-role access (Admin & User), transparent schedule management, and centralized court data control.',
-    semester: 'Semester 3',
+    id: {
+      title: 'Deteksi dan Penghitungan Buah Tomat',
+      type: 'kelompok',
+      problem: 'Menghitung tomat hasil panen secara manual lama dan mudah salah.',
+      work: 'Mengerjakan kode programnya.',
+      result: 'Program mendeteksi dan menghitung tomat langsung dari kamera.',
+    },
+    en: {
+      title: 'Tomato Detection and Counting',
+      type: 'group project',
+      problem: 'Counting harvested tomatoes by hand is slow and error-prone.',
+      work: 'Worked on the program code.',
+      result: 'The program detects and counts tomatoes live from a camera.',
+    },
+    year: '2026',
+    technologies: ['Python', 'YOLOv8', 'OpenCV', 'Ultralytics'],
+    gallery: [],
+    demoLink: '', // The demo link stays hidden while this is empty
+  },
+  {
+    id: {
+      title: 'Website Pemesanan Lapangan Futsal',
+      type: 'individu',
+      problem: 'Pemesanan manual sering membuat jadwal bentrok.',
+      work: 'Membangun seluruh aplikasinya dengan Laravel dan MySQL.',
+      result: 'Pengguna bisa melihat jadwal dan memesan lapangan. Admin mengelola lapangan, pemesanan, dan pengguna.',
+    },
+    en: {
+      title: 'Futsal Court Booking Website',
+      type: 'individual project',
+      problem: 'Manual bookings often led to schedule conflicts.',
+      work: 'Built the whole application with Laravel and MySQL.',
+      result: 'Users can check schedules and book courts. Admins manage courts, bookings, and users.',
+    },
     year: '2024',
-    courseId: 'Pemrograman Web',
-    courseEn: 'Web Programming',
-    typeId: 'Individu',
-    typeEn: 'Individual',
-    featuresId: [
-      'Login menggunakan multi-role (Admin & User)',
-      'Register & Logout',
-      'CRUD (manajemen lapangan, booking, & user)',
-      'Filter & pencarian data',
-      'Tampilan responsive (Mobile & Desktop)',
-    ],
-    featuresEn: [
-      'Multi-role login (Admin & User)',
-      'Register & Logout',
-      'CRUD (court management, booking, & user)',
-      'Data filtering & search',
-      'Responsive design (Mobile & Desktop)',
-    ],
-    demoLink: null,
-    githubLink: 'https://github.com/muhammad-yunus-firdaus',
     technologies: ['Laravel', 'MySQL', 'Bootstrap'],
-    previewImages: [],
-    previewSets: [
+    image: { src: `${BASE_URL}/Images/futsal/admin/Kelola_Lapangan_Admin.webp`, width: 1366, height: 768 },
+    gallery: [
       {
-        roleId: 'Admin',
-        roleEn: 'Admin',
+        label: 'Admin',
         images: [
           `${BASE_URL}/Images/futsal/admin/Login.webp`,
           `${BASE_URL}/Images/futsal/admin/Dashboard_Admin.webp`,
@@ -171,8 +177,7 @@ export const projects = [
         ],
       },
       {
-        roleId: 'User',
-        roleEn: 'User',
+        label: 'User',
         images: [
           `${BASE_URL}/Images/futsal/user/Login.webp`,
           `${BASE_URL}/Images/futsal/user/Dashboard_User.webp`,
@@ -183,71 +188,43 @@ export const projects = [
         ],
       },
     ],
+    githubLink: 'https://github.com/muhammad-yunus-firdaus/pemesanan_lapangan_futsal',
+    demoLink: '', // The demo link stays hidden while this is empty
   },
   {
-    image: `${BASE_URL}/Images/klasifikasi-sepatu/1.webp`,
-    titleId: 'Klasifikasi Sepatu dengan CNN',
-    titleEn: 'Shoe Classification with CNN',
-    shortDescId: 'Sistem cerdas berbasis CNN MobileNet dan TensorFlow yang dirancang untuk mengatasi lambatnya proses identifikasi dan klasifikasi manual merek sepatu pada inventaris atau e-commerce. Model ini otomatis mengenali merek sepatu melalui pemrosesan gambar dengan akurasi pengujian mencapai > 90%.',
-    shortDescEn: 'An intelligent system based on CNN MobileNet and TensorFlow designed to address the slow process of manual identification and classification of shoe brands in inventory or e-commerce. This model automatically recognizes shoe brands through image processing with a testing accuracy of > 90%.',
-    semester: 'Semester 4',
+    id: {
+      title: 'Website Manajemen Tugas',
+      type: 'individu',
+      problem: 'Tugas harian saya tidak teratur dan sulit menentukan prioritasnya.',
+      work: 'Membangun seluruh aplikasinya dengan Django dan SQLite.',
+      result: 'Tugas, jadwal harian, dan evaluasi mingguan ada di satu tempat, dengan pengingat deadline.',
+    },
+    en: {
+      title: 'Task Management Website',
+      type: 'individual project',
+      problem: 'My daily tasks were disorganized and hard to prioritize.',
+      work: 'Built the whole application with Django and SQLite.',
+      result: 'Tasks, daily schedule, and weekly review in one place, with deadline reminders.',
+    },
     year: '2025',
-    courseId: 'Pengolahan Citra Digital',
-    courseEn: 'Digital Image Processing',
-    typeId: 'Kelompok',
-    typeEn: 'Group',
-    featuresId: [
-      'Mengidentifikasi merek sepatu (Nike, Adidas, Converse)',
-      'Model klasifikasi menggunakan CNN MobileNet',
-      'Akurasi pengujian mencapai > 90%',
+    technologies: ['Python', 'Django', 'SQLite', 'HTML', 'CSS', 'JavaScript'],
+    image: { src: `${BASE_URL}/Images/manajemen-tugas/Dashboard_1.webp`, width: 1366, height: 768 },
+    gallery: [
+      {
+        images: [
+          `${BASE_URL}/Images/manajemen-tugas/Login.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Dashboard_1.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Dashboard_2.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Daftar_Tugas.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Detail_Tugas.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Jadwal_hari_ini.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Evaluasi_mingguan.webp`,
+          `${BASE_URL}/Images/manajemen-tugas/Kegiatan_acara.webp`,
+        ],
+      },
     ],
-    featuresEn: [
-      'Identifies shoe brands (Nike, Adidas, Converse)',
-      'Classification model using CNN MobileNet',
-      'Achieved > 90% testing accuracy',
-    ],
-    demoLink: null,
-    githubLink: 'https://github.com/muhammad-yunus-firdaus',
-    technologies: ['Python', 'TensorFlow', 'MobileNet', 'CNN'],
-    previewImages: [
-      `${BASE_URL}/Images/klasifikasi-sepatu/1.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/2.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/Model_loss_2.1.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/Model_accuracy_2.2.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/3.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/4.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/Confusion_matrix_4.1.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/5.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/6.webp`,
-      `${BASE_URL}/Images/klasifikasi-sepatu/7.webp`,
-    ],
-  },
-  {
-    image: `${BASE_URL}/Images/deteksi-tomat/thumbnail.jpg`,
-    titleId: 'Deteksi & Penghitungan Buah Tomat',
-    titleEn: 'Tomato Detection & Counting',
-    shortDescId: 'Sistem deteksi berbasis YOLOv8, OpenCV, dan Python yang dibangun untuk menggantikan penghitungan manual hasil produksi tomat pasca-panen yang memakan waktu lama dan rentan terhadap kesalahan manusia. Solusi ini memungkinkan pendeteksian dan penghitungan jumlah buah tomat secara otomatis dan real-time melalui kamera perangkat untuk meningkatkan efisiensi operasional.',
-    shortDescEn: 'A YOLOv8, OpenCV, and Python-based detection system built to replace the time-consuming and human-error-prone manual counting of post-harvest tomato yields. This solution enables automated and real-time detection and counting of tomatoes through device cameras to improve operational efficiency.',
-    semester: 'Semester 5',
-    year: '2026',
-    courseId: 'Kecerdasan Buatan',
-    courseEn: 'Artificial Intelligence',
-    typeId: 'Kelompok',
-    typeEn: 'Group',
-    featuresId: [
-      'Mempercepat proses penghitungan hasil produksi tomat',
-      'Deteksi objek real-time melalui kamera perangkat',
-      'Sistem berbasis YOLOv8 dengan Python',
-    ],
-    featuresEn: [
-      'Accelerates tomato production counting process',
-      'Real-time object detection through device camera',
-      'YOLOv8-based system with Python',
-    ],
-    demoLink: null,
-    githubLink: 'https://github.com/muhammad-yunus-firdaus',
-    technologies: ['Python', 'YOLOv8', 'OpenCV', 'Ultralytics'],
-    previewImages: [],
+    githubLink: 'https://github.com/muhammad-yunus-firdaus/django-to-do-list',
+    demoLink: '', // The demo link stays hidden while this is empty
   },
 ];
 
@@ -259,14 +236,12 @@ export const certificates = [
     title: 'AWS AI Academy',
     year: '2026',
     issuer: 'Dicoding | AWS AI Academy',
-    category: 'bootcamp',
   },
   {
     image: 'Belajar Dasar Cloud dan Gen AI di AWS.webp',
     title: 'Belajar Dasar Cloud dan Gen AI di AWS',
     year: '2026',
     issuer: 'Dicoding | AWS AI Academy',
-    category: 'bootcamp',
     link: 'https://dicoding.com/certificates/1OP8R8VN1ZQK',
   },
   {
@@ -274,7 +249,6 @@ export const certificates = [
     title: 'Belajar Machine Learning untuk Pemula',
     year: '2026',
     issuer: 'Dicoding | AWS AI Academy',
-    category: 'bootcamp',
     link: 'https://dicoding.com/certificates/98XW01OKWXM3',
   },
   {
@@ -282,7 +256,6 @@ export const certificates = [
     title: 'Spec-Driven Development dengan Kiro',
     year: '2026',
     issuer: 'Dicoding | AWS AI Academy',
-    category: 'bootcamp',
     link: 'https://dicoding.com/certificates/NVP7NLE64ZR0',
   },
   {
@@ -290,7 +263,6 @@ export const certificates = [
     title: 'Memulai Pemrograman dengan Python',
     year: '2026',
     issuer: 'Dicoding | AWS AI Academy',
-    category: 'bootcamp',
     link: 'https://dicoding.com/certificates/72ZDJ35LQZYW',
   },
   // 2025
@@ -299,35 +271,30 @@ export const certificates = [
     title: 'Prompt Engineering Untuk Software Developer',
     year: '2025',
     issuer: 'Dicoding',
-    category: 'bootcamp',
   },
   {
     image: 'Belajar_Dasar_AI.webp',
     title: 'Belajar Dasar AI',
     year: '2025',
     issuer: 'Dicoding',
-    category: 'bootcamp',
   },
   {
     image: 'Introduction Back End Development.webp',
     title: 'Introduction Back End Development',
     year: '2025',
     issuer: 'Meta',
-    category: 'kursus',
   },
   {
     image: 'Programming In Python.webp',
     title: 'Programming In Python',
     year: '2025',
     issuer: 'Meta',
-    category: 'kursus',
   },
   {
     image: 'Work Smarter With Microsoft Excel.webp',
     title: 'Work Smarter With Microsoft Excel',
     year: '2025',
     issuer: 'Microsoft',
-    category: 'kursus',
   },
   // 2024
   {
@@ -335,7 +302,6 @@ export const certificates = [
     title: 'Leader MIPS 2024',
     year: '2024',
     issuer: 'HIMATIF',
-    category: 'kepanitiaan',
   },
   {
     image:
@@ -343,14 +309,12 @@ export const certificates = [
     title: 'Riding The Waves Of Cyber Space',
     year: '2024',
     issuer: 'HIMATIF',
-    category: 'kepanitiaan',
   },
   {
     image: 'Panitia Kegiatan Ramadhan.webp',
     title: 'Panitia Kegiatan Ramadhan',
     year: '2024',
     issuer: 'HIMATIF',
-    category: 'kepanitiaan',
   },
   // 2023
   {
@@ -358,14 +322,12 @@ export const certificates = [
     title: 'Artificial Intelligence',
     year: '2023',
     issuer: 'TrRecPro',
-    category: 'seminar',
   },
   {
     image: 'E-Certificate Excel.webp',
     title: 'Microsoft Excel Basic',
     year: '2023',
     issuer: 'Coding Studio',
-    category: 'seminar',
   },
 ];
 

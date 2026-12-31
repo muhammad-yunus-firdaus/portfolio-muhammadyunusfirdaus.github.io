@@ -1,7 +1,8 @@
 import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
 import App from './App';
-import { getShoeTestTotals } from './data/portfolioData';
+import { execFileSync } from 'child_process';
+import { certificates, getShoeTestTotals, projects } from './data/portfolioData';
 
 test('renders portfolio app', () => {
   render(<App />);
@@ -11,4 +12,21 @@ test('renders portfolio app', () => {
 
 test('shoe test matrix adds up to 114 images with 106 correct', () => {
   expect(getShoeTestTotals()).toEqual({ total: 114, correct: 106 });
+});
+
+// Git is the reference because Windows ignores letter case and the Linux server does not
+test('every project and certificate image exists in Git with the same letter case', () => {
+  const tracked = new Set(
+    execFileSync('git', ['ls-files', '-z', '--', 'public'], { encoding: 'utf8' }).split('\0')
+  );
+  const images = [
+    ...projects.flatMap(({ image, gallery }) => [
+      ...(image ? [image.src] : []),
+      ...gallery.flatMap((set) => set.images),
+    ]),
+    ...certificates.map(({ image }) => `/certificates/${image}`),
+  ].map((path) => `public${path}`);
+
+  expect(images.length).toBeGreaterThan(certificates.length);
+  expect(images.filter((path) => !tracked.has(path))).toEqual([]);
 });

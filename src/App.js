@@ -1,7 +1,6 @@
 import React, { Suspense, lazy } from 'react';
 
 import { LanguageProvider } from './context/LanguageContext';
-import BackToTop from './components/BackToTop';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -32,16 +31,16 @@ export default function App() {
 
           <Skills />
 
-          {/* Certificates — ~600px tall on mobile */}
+          {/* Certificates — ~1000px tall on mobile */}
           <LazySection id="certificates">
-            <Suspense fallback={<SectionSkeleton minHeight="600px" />}>
+            <Suspense fallback={<SectionSkeleton minHeight="1000px" />}>
               <Certificates />
             </Suspense>
           </LazySection>
 
-          {/* Projects — ~1200px tall on mobile */}
+          {/* Projects — ~3000px tall on mobile */}
           <LazySection id="projects">
-            <Suspense fallback={<SectionSkeleton minHeight="1200px" />}>
+            <Suspense fallback={<SectionSkeleton minHeight="3000px" />}>
               <Projects />
             </Suspense>
           </LazySection>
@@ -60,8 +59,6 @@ export default function App() {
             <Footer />
           </LazySection>
         </Suspense>
-
-        <BackToTop />
       </div>
     </LanguageProvider>
   );

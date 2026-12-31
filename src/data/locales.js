@@ -62,18 +62,30 @@ const locales = {
 
         /* ─── Certificates ─── */
         certificatesTitle: 'Sertifikat',
-        viewCertificate: 'Lihat Sertifikat',
-        certFilterAll: 'Semua',
-        certFilterBootcamp: 'Bootcamp',
-        certFilterKursus: 'Kursus',
-        certFilterSeminar: 'Seminar',
-        certFilterKepanitiaan: 'Kepanitiaan',
+        verifyCertificate: 'Verifikasi',
+        showAllCertificates: (count) => `Tampilkan semua (${count})`,
 
         /* ─── Projects ─── */
         projectsTitle: 'Proyek Saya',
-        previewText: 'Preview',
-        demoText: 'Coba Sekarang',
+        projectLabels: {
+            problem: 'Masalah',
+            work: 'Yang saya kerjakan',
+            result: 'Hasil',
+            technologies: 'Teknologi',
+        },
+        viewImages: (count) => `Lihat ${count} gambar`,
+        projectCode: 'Kode di GitHub',
+        projectDemo: 'Coba demo',
         viewMore: 'Lihat Lainnya di GitHub',
+
+        /* ─── Gallery ─── */
+        gallery: {
+            close: 'Tutup',
+            previous: 'Sebelumnya',
+            next: 'Berikutnya',
+            position: (current, total) => `${current} dari ${total}`,
+            imageAlt: (name, number) => `${name}, gambar ${number}`,
+        },
 
         /* ─── Contact ─── */
         contactTitle: 'Hubungi Saya',
@@ -153,18 +165,30 @@ const locales = {
 
         /* ─── Certificates ─── */
         certificatesTitle: 'Certificates',
-        viewCertificate: 'View Certificate',
-        certFilterAll: 'All',
-        certFilterBootcamp: 'Bootcamp',
-        certFilterKursus: 'Course',
-        certFilterSeminar: 'Seminar',
-        certFilterKepanitiaan: 'Committee',
+        verifyCertificate: 'Verify',
+        showAllCertificates: (count) => `Show all (${count})`,
 
         /* ─── Projects ─── */
         projectsTitle: 'My Projects',
-        previewText: 'Preview',
-        demoText: 'Try Now',
+        projectLabels: {
+            problem: 'Problem',
+            work: 'What I did',
+            result: 'Result',
+            technologies: 'Technologies',
+        },
+        viewImages: (count) => `View ${count} images`,
+        projectCode: 'Code on GitHub',
+        projectDemo: 'Try the demo',
         viewMore: 'View More on GitHub',
+
+        /* ─── Gallery ─── */
+        gallery: {
+            close: 'Close',
+            previous: 'Previous',
+            next: 'Next',
+            position: (current, total) => `${current} of ${total}`,
+            imageAlt: (name, number) => `${name}, image ${number}`,
+        },
 
         /* ─── Contact ─── */
         contactTitle: 'Contact Me',
