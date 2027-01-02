@@ -26,12 +26,12 @@ export const featuredProject = {
   id: {
     title: 'Penghitung buah tomat',
     description:
-      'Arahkan kamera ke tomat, dan program ini langsung menghitung jumlahnya. Tidak perlu lagi menghitung satu per satu setelah panen.',
+      'Program yang mengenali buah tomat lewat kamera dan menghitung jumlahnya secara otomatis.',
   },
   en: {
     title: 'Tomato counter',
     description:
-      'Point a camera at the tomatoes and this program counts them on the spot. No more counting one by one after harvest.',
+      'A program that recognizes tomatoes through a camera and counts them automatically.',
   },
   year: '2026',
   technologies: 'Python, YOLOv8, OpenCV',
@@ -51,14 +51,12 @@ export const projects = [
     id: {
       title: 'Pemesanan lapangan futsal',
       description:
-        'Cek jadwal kosong, pilih lapangan, lalu pesan. Pengelola mengatur lapangan dan semua pesanan dari satu tempat.',
-      role: 'Peran saya: membangun seluruh aplikasi.',
+        'Aplikasi web untuk memesan lapangan futsal. Pengguna mengecek jadwal dan memesan, admin mengelola lapangan, pesanan, dan pengguna.',
     },
     en: {
       title: 'Futsal court booking',
       description:
-        'Check free slots, pick a court, and book. The manager handles courts and every order in one place.',
-      role: 'My role: built the whole application.',
+        'A web app for booking futsal courts. Users check the schedule and book, admins manage courts, bookings, and users.',
     },
     year: '2024',
     technologies: 'Laravel, MySQL, Bootstrap',
@@ -96,14 +94,12 @@ export const projects = [
     id: {
       title: 'Manajemen tugas',
       description:
-        'Tugas, jadwal hari ini, dan deadline terdekat terlihat di satu halaman, jadi tidak ada yang terlewat.',
-      role: 'Peran saya: membangun seluruh aplikasi.',
+        'Aplikasi web untuk mencatat tugas dan jadwal harian, dengan kategori, prioritas, deadline, dan evaluasi mingguan.',
     },
     en: {
       title: 'Task management',
       description:
-        'Tasks, today\'s schedule, and the nearest deadlines on one page, so nothing slips by.',
-      role: 'My role: built the whole application.',
+        'A web app for tracking tasks and daily schedules, with categories, priorities, deadlines, and weekly reviews.',
     },
     year: '2025',
     technologies: 'Python, Django, SQLite',
@@ -128,14 +124,12 @@ export const projects = [
     id: {
       title: 'Klasifikasi merek sepatu',
       description:
-        'Mengenali sepatu Adidas, Converse, dan Nike dari foto. Saat diuji, 106 dari 114 foto ditebak benar.',
-      role: 'Peran saya: menguji model.',
+        'Model yang membedakan sepatu Adidas, Converse, dan Nike dari foto. Saat diuji, 106 dari 114 foto ditebak benar.',
     },
     en: {
       title: 'Shoe brand classifier',
       description:
-        'Recognizes Adidas, Converse, and Nike shoes from a photo. In testing, it got 106 of 114 photos right.',
-      role: 'My role: tested the model.',
+        'A model that tells Adidas, Converse, and Nike shoes apart from photos. In testing, it got 106 of 114 photos right.',
     },
     year: '2025',
     technologies: 'Python, TensorFlow, MobileNet',

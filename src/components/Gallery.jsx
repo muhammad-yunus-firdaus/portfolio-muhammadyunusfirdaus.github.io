@@ -8,7 +8,7 @@ import locales from '../data/locales';
  * `sets` is a list of { label, images }, and an image is { src, id, en } with its alt text
  * in both languages. The set buttons appear when there is more than one set.
  */
-export default function Gallery({ title, note, sets, onClose }) {
+export default function Gallery({ title, sets, onClose }) {
     const dialogRef = useRef(null);
     const [activeSet, setActiveSet] = useState(0);
     const [index, setIndex] = useState(0);
@@ -71,7 +71,6 @@ export default function Gallery({ title, note, sets, onClose }) {
                             {image[lang]}
                             {hasMany && `, ${t.position(index + 1, images.length)}`}
                         </p>
-                        {note && <p className="text-base text-redup">{note}</p>}
                     </div>
                     <div className="flex flex-wrap justify-end gap-2.5 max-md:sticky max-md:bottom-0 max-md:mt-1 max-md:bg-kartu max-md:py-2 md:shrink-0 md:flex-nowrap">
                         {hasMany && (

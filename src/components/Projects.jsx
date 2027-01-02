@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaGithub } from 'react-icons/fa';
 import { featuredProject, projects } from '../data/portfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import locales from '../data/locales';
@@ -70,9 +71,13 @@ function ProjectCard({ project, onOpenGallery }) {
                         <span className="sr-only">: {text.title}</span>
                     </button>
                     {project.repo && (
-                        <a href={project.repo} className="btn min-h-[2.75rem] px-4">
-                            {t.code}
-                            <span className="sr-only">: {text.title}</span>
+                        <a
+                            href={project.repo}
+                            aria-label={`${t.code}: ${text.title}`}
+                            title="GitHub"
+                            className="btn min-h-[2.75rem] min-w-[2.75rem] px-2.5"
+                        >
+                            <FaGithub aria-hidden="true" className="h-6 w-6" />
                         </a>
                     )}
                 </div>
@@ -101,7 +106,6 @@ export default function Projects() {
             {opened && (
                 <Gallery
                     title={opened[lang].title}
-                    note={opened[lang].role}
                     sets={opened.gallery}
                     onClose={() => setOpened(null)}
                 />
